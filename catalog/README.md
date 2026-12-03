@@ -197,7 +197,7 @@ params:
 ### `cb-why-cloud` — Why cloud?
 **Kind:** parameterized · **Brand:** cloudbank
 
-General motivation for cloud computing in research, to place before the CloudBank program slides. Six headed items with original line icons (inline SVG): bring compute to the data, scale up on demand, run in parallel, use and deploy LLMs, share reproducible environments, host research services. Example services are named in the speaker notes only.
+General motivation for cloud computing in research, to place before the CloudBank program slides. Six headed items with original line icons (inline SVG): bring compute to the data, scale up on demand, run in parallel, use and deploy LLMs, share data and environments, host research services. Example services are named in the speaker notes only.
 
 | Param | Required | Default |
 |-------|----------|---------|
