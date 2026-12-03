@@ -77,6 +77,7 @@ This fetches the latest marketplace listing and installs the new version, or rep
 - `claude plugin marketplace update` on its own only refreshes the listing; it does not update the installed plugin.
 - To get new versions automatically, run `/plugin`, go to the **Marketplaces** tab, select `uw-slide-deck` and choose **Enable auto-update**. It is off by default for marketplaces other than Anthropic's. With it on, Claude Code updates the plugin in the background after a session starts and tells you to run `/reload-plugins`.
 - The plugin's folder name includes its version, so the first `/uw-slides:new-deck` after an update asks for permission again unless you added the allow rule in [Create the deck](#1-create-the-deck).
+- Decks made with an earlier plugin version have no permission rules, so `/uw-slides:generate-slides` asks about every command there. `/uw-slides:update-deck` adds them; see [Permission prompts](#permission-prompts).
 
 **Codex** (not tested yet). Refresh the marketplace, then check the installed version:
 
@@ -120,7 +121,7 @@ Decks you have finished presenting don't need updating: a built deck keeps worki
 
 ## Make your first deck
 
-You work in Claude Code: type the `/uw-slides:` commands, or just ask in plain words ("rebuild the deck", "publish it"). The skills run the build and check scripts for you. The first time Claude Code wants to run each script it asks for permission; choose the option not to ask again, and from then on it runs them on its own. The only terminal steps are starting Claude Code (steps 1 and 2).
+You work in Claude Code: type the `/uw-slides:` commands, or just ask in plain words ("rebuild the deck", "publish it"). The skills run the build and check scripts for you. A new deck comes with permission rules for the commands the skills run, so `/uw-slides:generate-slides` doesn't ask about each slide (see [Permission prompts](#permission-prompts)). The only terminal steps are starting Claude Code (steps 1 and 2).
 
 ### 1. Create the deck
 
@@ -144,6 +145,8 @@ Creating the deck is a single command (`tools/new-deck.py` in the plugin), so Cl
 ```json
 "Bash(python3 */tools/new-deck.py *)"
 ```
+
+The new deck also gets its own permission rules for the skills that follow; see [Permission prompts](#permission-prompts).
 
 ### 2. Reopen Claude Code inside the deck
 
@@ -247,7 +250,19 @@ It edits copies of the slides in `content-with-visuals/` and builds `build/index
 
 ### 8. Share it
 
-Ask Claude Code to **"publish the deck"**. This makes `build/index-published.html`, a single file with every image built in that you can email or upload. Ask for a PDF and it runs the PDF export, which needs [Playwright](https://playwright.dev/) (`npm install -g playwright && npx playwright install chromium`).
+There are three ways to share a finished deck. Ask Claude Code for any of them in plain words, or run the scripts yourself.
+
+**On the web, with GitHub Pages** (best for presenting from any computer). Keep the deck in its own GitHub repository. On every push to `main`, the deck's CI workflow builds it and puts it online at `https://<owner>.github.io/<repo>/`, where anyone can open it and present, including speaker view (press S). One-time setup:
+
+1. Commit the whole deck, including `assets/reveal/` and, for UW decks, `assets/fonts/`, and push it to GitHub.
+2. In the repository, open Settings → Pages and set **Source** to **GitHub Actions**.
+3. Push again, or re-run the "Deck CI" workflow from the Actions tab. The deploy job shows the address when it finishes.
+
+Until step 2 is done, the workflow builds and checks the deck but skips the deploy, with a notice. A Pages site is public, even when the repository is private, and anyone can read the speaker notes (press S or view the page source), so keep the notes free of anything private. Pages from a private repository needs a paid GitHub plan. The web fonts (Open Sans, and the CloudBank fonts) need the viewer to be online, as everything on Pages does; for a venue without internet, present from a copy of the deck folder instead.
+
+**As one file** (to email or upload). Ask Claude Code to **"publish the deck"**, or run `./publish.sh`. This makes `build/index-published.html`, with the images and the presentation runtime (reveal.js) built in. Fonts are not built in: Open Sans and the CloudBank fonts load from Google Fonts, so they need internet access, and UW decks show the Encode Sans headings only where the deck's `assets/fonts/` folder sits next to the file. Elsewhere the browser uses a system font instead; the slides still work. `publish.sh` lists what the file still needs at the end of its output. `./publish.sh --site` also writes `build/site/`, the folder CI puts on GitHub Pages: the page as `index.html` with the font files it uses next to it. That folder works on any web server, or zipped and sent.
+
+**As a PDF** (handouts, or sending a copy to read). Ask for a PDF, or run `./export.sh` (`--visuals` for the pass-2 build, `--notes` for a page of speaker notes after each slide). It writes `build/deck.pdf`, one 16:9 page per slide, with the fonts embedded, so it looks the same everywhere. Export with internet access, so Open Sans and the CloudBank fonts can be embedded; the script warns when a font could not be loaded. It needs [Playwright](https://playwright.dev/): `npm install -g playwright && npx playwright install chromium`. A PDF has no speaker view or interactive content.
 
 ### Running the scripts yourself
 
@@ -257,8 +272,8 @@ Everything the skills build or check is a plain script in the deck folder, so yo
 |--------|--------------|
 | `./build.sh` | Builds `build/index.html` from `content/` in `deck.yml` order (`--strict` fails on missing slides) |
 | `./build-visuals.sh` | Builds `build/index-with-visuals.html`, using `content-with-visuals/` where a slide has visuals |
-| `./publish.sh` | Makes the single-file `build/index-published.html`; run `./build-visuals.sh` first, even with no visuals |
-| `./export.sh` | Writes `build/deck.pdf` (needs Playwright) |
+| `./publish.sh` | Makes the single-file `build/index-published.html` (images and reveal.js inlined; fonts are not) from `build/index-with-visuals.html`, or from `build/index.html` if there is none. `--site` also writes `build/site/`, the web site CI deploys to GitHub Pages |
+| `./export.sh` | Writes `build/deck.pdf`, 16:9 with fonts embedded (needs Playwright; `--visuals`, `--notes`) |
 | `./lint.sh` | Quick automatic checks: missing slides, alt text, font sizes, stale briefs |
 | `./status.sh` | Lists every slide and whether it is up to date |
 | `./outline.sh` | Refreshes `OUTLINE.md`, a read-only overview of the deck |
@@ -328,11 +343,18 @@ The catalog is a set of pre-made, vetted slides that any deck can include by ID 
 | `feedback` | Session feedback prompt with an optional survey link | any |
 | `thank-you` | Closing slide with presenter and contact details | any |
 | `cb-title` | Title slide: title, subtitle, presenter, affiliation, date | cloudbank |
-| `cb-what-is` | What CloudBank is and who runs it | cloudbank |
-| `cb-why-choose` | What you get with a CloudBank account | cloudbank |
+| `cb-why-cloud` | Why use the cloud for research: six things it makes possible | cloudbank |
+| `cb-what-weve-heard` | Four paraphrased researcher quotes about the friction of cloud | cloudbank |
 | `cb-eligibility` | Who can lead a project; good and poor fits | cloudbank |
+| `cb-what-is` | What CloudBank is and who runs it | cloudbank |
+| `cb-research-and-classroom` | The two offerings side by side: Research and Classroom | cloudbank |
+| `cb-why-choose` | What you get with a CloudBank account | cloudbank |
 | `cb-award-tiers` | Grant award tiers (Explore, Discover, Accelerate) | cloudbank |
 | `cb-process` | Steps from cost estimate to working in the cloud | cloudbank |
+| `cb-nairr` | CloudBank through the NAIRR Pilot, and how it differs from ACCESS | cloudbank |
+| `cb-by-the-numbers` | Usage figures for a stated period (projects, dollars, classrooms) | cloudbank |
+| `cb-rule-of-thumb-costs` | Round-number cloud prices, and what a machine left on costs | cloudbank |
+| `cb-getting-help` | Where to get help: videos, office hours, forum, help email | cloudbank |
 
 Every slide in the catalog has been checked and is ready to use. The `funding` slide needs your award's details: its agency, grant ID and grant title default to `PLACEHOLDER` values, and the resolver warns until you set them. **Brand** limits where a slide is offered: `cb-` slides only in CloudBank decks, `uw` slides only in UW decks, `any` everywhere.
 
@@ -403,15 +425,51 @@ To change colors, spacing or type for one deck only, edit that deck's `shared/he
 - Image paths are relative to `build/index.html`, so go up one level: `<img src="../assets/images/photo.jpg" alt="...">`.
 
 **Fonts look wrong**
-- UW decks need the Encode Sans files in `assets/fonts/` (copy them from the plugin's `design-systems/uw-brand/fonts/` if they're missing). CloudBank decks and Open Sans load from Google Fonts, so they need internet access.
+- UW decks need the Encode Sans files in `assets/fonts/` (copy them from the plugin's `design-systems/uw-brand/fonts/` if they're missing). CloudBank decks and Open Sans load from Google Fonts, so they need internet access. A published file (`build/index-published.html`) sent on its own has no `assets/fonts/`, so UW headings fall back to a system font there.
 
 **The deck doesn't run, or presenter view (`S`) doesn't open**
-- reveal.js is missing: run `./setup-reveal.sh` in the deck folder (it needs internet access). Offline, download `reveal.min.js`, `reveal.min.css` and `plugin/notes/notes.js` from `https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/` into `assets/reveal/`.
+- reveal.js is missing: run `./setup-reveal.sh` in the deck folder (it needs internet access). Offline, download `reveal.min.js` and `reveal.min.css` from `https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/`, and `notes.js` from `https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/`, into `assets/reveal/` (save `notes.js` as `assets/reveal/plugin/notes/notes.js`).
+
+**Claude Code asks permission for every command while generating slides**
+- See [Permission prompts](#permission-prompts). A deck made with an earlier plugin version has no permission rules: run `/uw-slides:update-deck` in it.
 
 **A build script fails or warns about `deckparse.py`**
 - The error gives the file and line of the problem in `deck.yml` or a brief.
 - If the deck has no `tools/deckparse.py`, run `/uw-slides:update-deck` to add it.
 - If a script won't run: `chmod +x *.sh`.
+
+---
+
+## Permission prompts
+
+Claude Code asks before it runs a command, reads a file outside the folder you started it in, or edits a file. Generating a deck does all three many times: a few commands per slide, a read of the plugin's layout and brand files, and a write per slide. Without rules that is dozens of prompts for one `/uw-slides:generate-slides`.
+
+`/uw-slides:new-deck` writes two small settings files into every new deck, and the prompts for these steps go away:
+
+| File | Holds | Commit it? |
+|------|-------|------------|
+| `.claude/settings.json` | Allow rules for the deck's own commands (`python3 tools/deckparse.py`, `python3 tools/resolve-catalog.py resolve`, `python3 tools/lint.py`, `./build.sh`, `./build-visuals.sh`, `./outline.sh`, `./lint.sh`, `./status.sh`) and for edits to `content/` and `slides/` | Yes: it reaches anyone who clones the deck |
+| `.claude/settings.local.json` | A read rule for the plugin's folder, where the skills read the layouts, brand rules and schemas | No: it holds this computer's path, and is in `.gitignore` |
+
+Commands you still get asked about are the ones that do something beyond building the deck: `./publish.sh`, `./export.sh`, `./setup-reveal.sh` (it downloads reveal.js), `git`, `python3 tools/resolve-catalog.py eject`, and the first run of `/uw-slides:update-deck`. The plugin's folder name carries its version, so the read rule covers the plugin's whole folder of versions and survives updates.
+
+**A deck made with an earlier plugin version** has neither file. Run `/uw-slides:update-deck` in it: it adds the missing rules, keeps anything already in your settings, and shows what it will add before it writes. Or from the terminal, in the deck folder:
+
+```bash
+python3 <plugin>/tools/deckperms.py . --check   # show what would be added
+python3 <plugin>/tools/deckperms.py .           # add it
+```
+
+where `<plugin>` is where the plugin is installed (it differs by agent and changes with each version).
+
+**Allow the plugin's own commands once, for every deck.** `/uw-slides:new-deck` and `/uw-slides:update-deck` run a script from the plugin, whose folder is named after its version. To stop Claude Code asking after each plugin update, add these to `permissions.allow` in `~/.claude/settings.json` (the `*` stands for the version folder):
+
+```json
+"Bash(python3 */tools/new-deck.py *)",
+"Bash(python3 */tools/deckperms.py *)"
+```
+
+These rules are for Claude Code. Other agents ignore the `.claude/` folder and use their own permission settings.
 
 ---
 

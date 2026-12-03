@@ -1,6 +1,6 @@
 ---
 id: cb-sensitive-data
-description: "Sensitive and regulated data in CloudBank: which rules apply (HIPAA health records, NIH controlled-access data, federal and export-controlled data, data use agreements) and three steps before uploading"
+description: "Working with sensitive data in the cloud: know which rules cover your data, reduce the risk, plan who runs the secure system, and start with your institution before talking with CloudBank"
 kind: parameterized
 brand: cloudbank
 version: "1.0.0"
@@ -11,43 +11,26 @@ params:
 
 # Description
 
-Answers the question asked at almost every CloudBank talk: can I put
-sensitive data, such as health records, in a CloudBank account? The answer on
-the slide is "yes, but not by default": the rules come with the data, not with
-the cloud. Place it after the how-to-apply slides (`cb-process`, `cb-nairr`)
-and before `cb-getting-help`.
+A general answer to "can I put sensitive data in the cloud?", in three steps:
+know what you have, reduce the risk, and plan who runs the secure system. A box
+below sends the audience to their department and institution first, then to
+CloudBank, and warns that not every CloudBank program allows regulated data.
+Place it after `cb-process` and `cb-nairr` and before `cb-getting-help`.
 
-The left column, "Know your data's rules", lists four common cases as labelled
-rows, each with what it requires. The right column, "Before you upload", gives
-three numbered steps: read the rules, ask your institution, talk to CloudBank
-early. The health-records row also notes that de-identified data may fall
-outside HIPAA. Each rule's label runs inline with its text, as the steps do on
-`cb-nairr`, so the slide fits at 1280×720 and 1024×768.
-
-The slide avoids acronyms the audience may not know: "a signed agreement with
-the cloud provider" instead of BAA, "NIH's security standard" instead of NIST
-SP 800-171, "federal" instead of CUI. The speaker notes give the formal names.
+The slide stays general on purpose. Regulation names and program rules are in
+the speaker notes.
 
 ## Pending
 
-**Not ready to merge.** These claims need confirmation from CloudBank before
-the slide is used in a talk. The speaker notes mark the same points.
+**Not ready to merge.** Confirm with CloudBank:
 
-- Whether a standard CloudBank account can hold HIPAA health data at all, and
-  whether CloudBank has business associate agreements with the cloud
-  providers. Until confirmed, the slide does not say either way.
-- Step 3: "Its partners run regulated projects in managed, compliant
-  environments." This means Sherlock at the San Diego Supercomputer Center,
-  named in the speaker notes. The ACCESS resource page says regulated data is
-  supported for "a limited number of projects" through Sherlock services.
-- Whether those projects are limited in number, who qualifies, and whether
-  Sherlock's management costs come out of the allocation.
-- Where to send a regulated-data request (help@cloudbank.org or another
-  contact). If there is a dedicated address, add it to step 3.
+- That it can "partner and consult" on sensitive data, including for NAIRR users.
+- That the difference between the NAIRR and ACCESS guidance below is
+  intentional and current.
 
 ## Parameters
 
-- `local-contact` (optional): One line under step 2 naming the office to
+- `local-contact` (optional): One line in the bottom box naming the office to
   contact at the host institution, for example
   `"Here: the research compliance office, compliance.example.edu"`. Check it before the
   talk. Default: `""` (hidden when empty).
@@ -58,35 +41,19 @@ cloudbank, sensitive-data, regulated-data, hipaa, nih, genomic, cui, export-cont
 
 ## Sources
 
-Drafted on 2026-11-03 from the pages below.
+Checked on 2026-12-03. Re-check when the slide is revised.
 
-- "Regulated data is supported" for "a limited number of projects" through
-  Sherlock services: ACCESS resource pages for CloudBank.
-- Sherlock's managed environments (HIPAA, FISMA, controlled unclassified
-  information, FERPA; on AWS, Azure, Google Cloud; access control, encryption,
-  monitoring, audit support): Sherlock services page.
-- Health records: a business associate agreement accepted per account (AWS
-  Artifact), and protected health information only in HIPAA-eligible services:
-  AWS HIPAA compliance page. "Your university's agreement may not cover a
-  CloudBank account" is an inference from the per-account agreement; confirm.
-- NIH controlled-access data: NOT-OD-24-157, effective January 25, 2025,
-  requires NIST SP 800-171 for institutional, third-party and cloud systems
-  holding controlled-access human genomic data, with an attestation in new or
-  renewed data use certifications.
-- CloudBank's compliance guidance (plan the resources, involve the provider's
-  compliance team, CloudBank helps awardees with a compliance plan): CloudBank
-  resources, security design pattern.
+- NAIRR request guidance (no regulated data in CloudBank accounts):
+  https://www.cloudbank.org/best-practices-nairr-cloud-resource-requests
+- ACCESS exchange guidance (declare sensitive data, explicit approval,
+  Sherlock partnership): https://www.cloudbank.org/best-practices-access-cloud-resource-exchanges
+- CloudBank Acceptable Use Policy v4.0: https://www.cloudbank.org/aup
+- HHS, de-identification under HIPAA:
+  https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html
+- NIH genomic data security update:
+  https://nexus.od.nih.gov/all/2024/09/23/updates-to-data-management-and-access-practices-under-the-nih-genomic-data-sharing-policy
 
-Bump `version` whenever the wording changes. Re-check the NIH and provider
-pages when the slide is revised; these rules change.
-
-- ACCESS Operations, "CloudBank Cloud Resource Provider": https://operations.access-ci.org/node/890
-- ACCESS Operations, "CloudBank Research": https://operations.access-ci.org/node/905
-- Sherlock, "Compliance in the cloud": https://sherlock.sdsc.edu/services
-- AWS, "HIPAA compliance": https://aws.amazon.com/compliance/hipaa-compliance
-- NIH Security Best Practices for Users of Controlled-Access Data: https://sharing.nih.gov/sites/default/files/flmngr/NIH-Security-BPs-for-Users-of-Controlled-Access-Data.pdf
-- Stanford ORA summary of the NIH requirements: https://ora.stanford.edu/data-use-agreements/nih-security-best-practices-users-controlled-access-data
-- CloudBank resources, "Security": https://cloudbank-project.github.io/cb-resources/patterns/security
+Bump `version` whenever the wording changes.
 
 ## Usage
 

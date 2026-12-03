@@ -30,7 +30,9 @@ uw-slides-plugin/
 │   ├── build.sh             # Pass-1 build script template
 │   ├── build-visuals.sh     # Pass-2 build script template
 │   ├── outline.sh           # Regenerates the read-only OUTLINE.md (needs python3)
-│   ├── publish.sh           # Pass-3 publish script template (inlines images; needs python3)
+│   ├── publish.sh           # Pass-3 publish script template (inlines images, reveal.js CSS/JS and notes plugin; --site writes the GitHub Pages site; needs python3; tests: tools/test_publish.py)
+│   ├── export.sh            # PDF export via Playwright (16:9, fonts embedded; optional Node dependency)
+│   ├── .github/workflows/deck.yml  # Deck CI: build, lint, publish, deploy to GitHub Pages
 │   ├── deck.yml             # Deck metadata + slide order template (see references/slide-schema.md)
 │   ├── slides/_example.md   # Slide brief template
 │   ├── VISUALS.md           # Visual additions template
@@ -57,6 +59,8 @@ uw-slides-plugin/
 `tools/deckparse.py` (Python 3 stdlib only; tests: `python3 tools/test_deckparse.py`) parses and validates `deck.yml` and briefs, reports per-slide generation state (`status`) and writes the generated `OUTLINE.md` (`outline`). New decks receive a vendored copy at `<deck>/tools/deckparse.py` (written by `/uw-slides:new-deck`); skills run `python3 tools/deckparse.py ...` from the deck directory. The build scripts also search `$UW_SLIDES_HOME/tools/` and `~/.claude/plugins/local/uw-slides/tools/` as fallbacks; without a parser they read the plain `slides:` list unvalidated.
 
 `tools/new-deck.py` (Python 3 stdlib only; tests: `python3 tools/test_new_deck.py`) is the one command `/uw-slides:new-deck` runs: `python3 <PLUGIN>/tools/new-deck.py <name> [--brand=uw|cloudbank]`. It copies the templates, brand header, fonts and vendored tools, writes `.brand`, `.uw-slides.json` and `deck.yml` with the starter briefs, validates them and runs `setup-reveal.sh` (a failed download is a warning). It refuses to touch an existing folder. Its `FILES` table is the list of files a new deck gets; the files marked managed there must match the "Managed files" list in `skills/update-deck/SKILL.md` (a test checks this). Skills run it with literal paths, never shell variables, so one allow rule covers it.
+
+`tools/deckperms.py` (Python 3 stdlib only; tests: `python3 tools/test_deckperms.py`) writes the Claude Code permission rules a deck needs so the skills do not ask about every command: `.claude/settings.json` (shared, committed: Bash rules for the deck's `tools/*.py` and `*.sh` scripts, Edit rules for `content/` and `slides/`) and `.claude/settings.local.json` (this computer only, in `.gitignore`: a Read rule for the plugin folder, which holds the layouts, brand rules and schemas the skills read). `new-deck.py` calls it; `/uw-slides:update-deck` runs it to add the rules to older decks. It only adds missing rules and keeps everything else in those files. When a skill starts running a new command in a deck, add a rule for it to `SHARED_RULES` there (a test checks that each script a rule names ships in the deck). `tools/test_skill_commands.py` checks the other direction: every command a `SKILL.md` tells Claude to run must match a rule in `SHARED_RULES` (or the user-level `new-deck.py`/`deckperms.py` rules) or be on its `ASK_FIRST` list, and must be a single plain command with nothing appended, so adding a command to a skill means adding a rule or a list entry in the same change.
 
 ## Slide Fragment Architecture
 
@@ -121,7 +125,7 @@ python3 tools/deckparse.py status <deck-dir>   # missing / stale / untracked / f
 | `/uw-slides:accessibility-check` | WCAG 2.1 AA validation |
 | `/uw-slides:design-review` | UW brand compliance check |
 | `/uw-slides:extract-to-markdown` | Convert an existing HTML deck → `deck.yml` + `slides/*.md` briefs; `--migrate` migrates a legacy SLIDES.md deck in place |
-| `/uw-slides:update-deck` | Diff and update managed files (build scripts, shared templates, the vendored `tools/deckparse.py`, `tools/lint.py` and `tools/resolve-catalog.py`) against the current plugin; never touches `content/`, `slides/`, or `assets/` |
+| `/uw-slides:update-deck` | Diff and update managed files (build and publish scripts, shared templates, the CI workflow, the vendored `tools/deckparse.py`, `tools/lint.py` and `tools/resolve-catalog.py`) against the current plugin; never touches `content/`, `slides/`, or `assets/` |
 
 ## Design System
 
@@ -145,8 +149,8 @@ Slides are projected to a live audience. Small text is invisible past the third 
 - **All visible text:** minimum `1.5rem` (24pt) — use `clamp(1.5rem, <vw>, <max>)`
 - **Source/citation lines only:** `clamp(1rem, 1.1vw, 1.25rem)` — the one exception
 - **Never use fixed values below 1.5rem** for any text element
-- **The vw midpoint must scale above the minimum** — use at least `2vw` for body text
-- **Body/description text:** `clamp(1.5rem, 1.6–2.2vw, 1.625–2rem)`
+- **Body text should reach its maximum at about 1920px wide** — pick the vw as the maximum in px ÷ 19.2 (`1.7vw` for a `2rem` maximum). Text then grows above the minimum on large screens and sits at the minimum on laptops, where there is least room. A much higher vw keeps body text above the minimum at 1280×720 too, and is the usual cause of text overflowing there
+- **Body/description text:** `clamp(1.5rem, 1.55–1.8vw, 1.875–2rem)`
 - **Key message / headline:** `clamp(1.5rem, 2.5–2.8vw, 2.25–2.5rem)` or larger
 - **Labels / uppercase tags:** `clamp(1rem, 1.2vw, 1.25rem)` — decorative, not primary content
 - **Text must fit on the slide** — if content overflows, reduce the amount of text, not the font size

@@ -1,6 +1,6 @@
 ---
 name: update-deck
-description: Update a deck's managed files (build scripts, shared templates, vendored tools in tools/) to match the current plugin version, without touching slides, content, or assets.
+description: Update a deck's managed files (build and publish scripts, shared templates, the CI workflow, vendored tools in tools/) to match the current plugin version, without touching slides, content, or assets.
 ---
 
 # Update Deck
@@ -16,13 +16,18 @@ Keep a deck's managed files in sync with the plugin version. `/uw-slides:new-dec
 - `status.sh`
 - `outline.sh`
 - `publish.sh`
+- `export.sh`
+- `setup-reveal.sh`
+- `.github/workflows/deck.yml`
 - `shared/footer.html`
 - `shared/header.html` (brand-specific)
 - `tools/deckparse.py`
 - `tools/lint.py`
 - `tools/resolve-catalog.py`
 
-**Never touched:** `content/`, `content-with-visuals/`, `slides/`, `assets/`, `deck.yml`, `VISUALS.md`, `OUTLINE.md`, `.brand`, `*.md` files.
+**Never touched:** `content/`, `content-with-visuals/`, `slides/`, `assets/`, `deck.yml` (the deck's metadata and slide order; the CI workflow `.github/workflows/deck.yml` is a different file, and managed), `VISUALS.md`, `OUTLINE.md`, `.brand`, `*.md` files.
+
+**Add-only:** the Claude Code permission rules in `.claude/settings.json` and `.claude/settings.local.json`, and the `.gitignore` line for the local file (step 4b). These are not managed files: the script only adds rules that are missing and keeps everything else in those files.
 
 ## Plugin directory
 
@@ -35,6 +40,8 @@ Paths written as `<PLUGIN>/...` are files in the uw-slides plugin, not in the de
 If none of these has `tools/deckparse.py`, stop and ask the user where the plugin is.
 
 Write every path literally when you run a command. Never use shell variables (`PLUGIN=... python3 $PLUGIN/...`): Claude Code cannot match an allow rule against them, so each run asks for permission.
+
+Run each command exactly as this skill writes it, as one command with nothing appended: no redirects (`2>/dev/null`), no `; echo "exit: $?"`, no `&&`, pipes, loops or leading `cd`. Claude Code checks every part of a compound command, so one part that no rule matches makes the whole command ask. Check whether `UW_SLIDES_HOME` is set by running `printenv UW_SLIDES_HOME` alone (no output means it is not set), and check that a file exists with the Glob or Read tool, not with `ls` or `test` in the shell.
 
 ## Usage
 
@@ -75,13 +82,20 @@ For each managed file, compare the deck's copy with the plugin's canonical copy:
 | `status.sh` | `<PLUGIN>/templates/status.sh` |
 | `outline.sh` | `<PLUGIN>/templates/outline.sh` |
 | `publish.sh` | `<PLUGIN>/templates/publish.sh` |
+| `export.sh` | `<PLUGIN>/templates/export.sh` |
+| `setup-reveal.sh` | `<PLUGIN>/templates/setup-reveal.sh` |
+| `.github/workflows/deck.yml` | `<PLUGIN>/templates/.github/workflows/deck.yml` |
 | `shared/footer.html` | reveal.js deck: `<PLUGIN>/templates/shared/footer-reveal.html`; legacy deck: `<PLUGIN>/templates/shared/footer.html` |
 | `shared/header.html` | reveal.js deck: `<PLUGIN>/design-systems/<brand>-brand/shared/header-reveal.html`; legacy deck: `<PLUGIN>/design-systems/<brand>-brand/shared/header.html` |
 | `tools/deckparse.py` | `<PLUGIN>/tools/deckparse.py` |
 | `tools/lint.py` | `<PLUGIN>/tools/lint.py` |
 | `tools/resolve-catalog.py` | `<PLUGIN>/tools/resolve-catalog.py` |
 
-Read both versions and note whether they differ. A file the deck is missing counts as a diff: decks scaffolded by older plugin versions may have no `tools/lint.py` or `tools/resolve-catalog.py`, and this adds them.
+Read both versions and note whether they differ. A file the deck is missing counts as a diff: decks scaffolded by older plugin versions may have no `tools/lint.py`, `tools/resolve-catalog.py` or `.github/workflows/deck.yml`, and this adds them.
+
+`export.sh` and `.github/workflows/deck.yml` became managed in v0.6.0, and `setup-reveal.sh` after that; users may have edited their copies (the old `export.sh` told them to). When one of these differs, show the user the diff and point out any of their own changes that the update would remove, so they can decide.
+
+When `setup-reveal.sh` changes (a new reveal.js version or download path), tell the user to re-run `./setup-reveal.sh` and rebuild, since the update does not touch `assets/`. A deck scaffolded before the notes-plugin path fix (download URL `.../plugin/notes/notes.js`, which returns 404 for reveal.js 6.x) needs this update to run `./setup-reveal.sh` at all.
 
 ### 3. Report and ask for confirmation
 
@@ -97,12 +111,21 @@ Changes found:
   tools/deckparse.py  — updated
   shared/header.html  — no change
   ...
+Permissions: 12 Claude Code allow rules missing (.claude/settings.json, .claude/settings.local.json)
 
 No changes:
   build-visuals.sh, outline.sh, publish.sh, shared/footer.html
 ```
 
-If nothing changed, say so and stop.
+Also check the Claude Code permission rules, which keep the other skills from asking about every command (the rules are not a managed file: the deck's own settings are never overwritten, only missing rules are added). Run from the deck directory, with `<PLUGIN>` written as the resolved absolute path:
+
+```
+python3 <PLUGIN>/tools/deckperms.py . --check
+```
+
+It prints the rules it would add to `.claude/settings.json` (shared with the deck's repository) and `.claude/settings.local.json` (this computer only), or says there is nothing to add. Add a `Permissions:` line to the report below for it. The recommended user-level allow rule for this command, so it does not ask in every deck, is `Bash(python3 */tools/deckperms.py *)` (the `*` stands for the version-numbered plugin folder).
+
+If no managed file changed and no permission rule is missing, say so and stop.
 
 Ask the user to confirm before writing anything. If they decline, stop.
 
@@ -110,7 +133,17 @@ Ask the user to confirm before writing anything. If they decline, stop.
 
 For each changed file the user confirmed:
 - Copy the plugin's version over the deck's version.
-- Keep the file executable if it was executable before (`build.sh`, `build-visuals.sh`, `outline.sh`, `publish.sh`).
+- Keep the file executable if it was executable before (`build.sh`, `build-visuals.sh`, `outline.sh`, `publish.sh`, `export.sh`, `setup-reveal.sh`); a `*.sh` file this adds is made executable.
+
+### 4b. Add the permission rules
+
+If the check in step 3 found missing rules and the user confirmed, run from the deck directory:
+
+```
+python3 <PLUGIN>/tools/deckperms.py .
+```
+
+It merges the missing rules into `.claude/settings.json` and `.claude/settings.local.json` and adds the local file to `.gitignore`. It keeps everything already in those files and exits 1 without changing a file that is not valid JSON; report that error and carry on. Tell the user `.claude/settings.json` is meant to be committed with the deck, so the rules reach anyone who clones it.
 
 ### 5. Update the stamp
 
@@ -139,6 +172,7 @@ If either fails, report the error. The deck's source files (`slides/`, `deck.yml
     build-visuals.sh, outline.sh, publish.sh, shared/header.html
 
   .uw-slides.json stamped: v<deck-version> → v<current-version> (plugin_dir updated)
+  Permissions: added 11 rules to .claude/settings.json and 1 to .claude/settings.local.json (or: already up to date)
 
 Validation passed. Run ./build.sh to rebuild.
 ```

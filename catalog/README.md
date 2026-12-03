@@ -249,7 +249,7 @@ use: catalog/cb-eligibility
 
 > **Program policy wording.** Re-check against CloudBank's current pages when they change. The slide's `slide.md` lists its sources.
 
-Four cards: origin, cloud providers, the 2025 CloudBank 2.0 award, and the NAIRR interface role. The full original wording is in the speaker notes. No params; eject to customise.
+"CloudBank: A Managed Service to Simplify Cloud Access". One diagram, drawn in the slide with no outside artwork: Researcher → CloudBank (opens your accounts, pays from your award, tracks your spending) → the commercial clouds, with the CloudBank box standing on the edge of the clouds panel to show it is not a cloud itself. A body-size line underneath says who runs it. The 2025 award and the NAIRR role are in the speaker notes (see `cb-by-the-numbers` and `cb-nairr`). No params; eject to customise.
 
 ```markdown
 ---
@@ -372,12 +372,12 @@ use: catalog/cb-rule-of-thumb-costs
 
 ---
 
-### `cb-sensitive-data` — Sensitive and regulated data
+### `cb-sensitive-data` — Sensitive data
 **Kind:** parameterized · **Brand:** cloudbank
 
-> **Check with CloudBank.** The rules for regulated data change, and so does what CloudBank offers for it. The slide's `slide.md` lists the sources.
+> **Check with CloudBank.** Program rules for sensitive data differ and change. The slide's `slide.md` lists the sources.
 
-Answers "can I put sensitive data in a CloudBank account?": "Know your data's rules" (health records under HIPAA, NIH controlled-access data, federal and export-controlled data, other data under an IRB protocol or data use agreement) and three steps under "Before you upload" (read the rules, ask your institution, talk to CloudBank early).
+"Working with sensitive data in the cloud": three steps (know what you have, reduce the risk, plan who runs the secure system) and a box that sends the audience to their institution first, then to CloudBank.
 
 | Param | Required | Default |
 |-------|----------|---------|
