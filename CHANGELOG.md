@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Ver
 - Catalog slide `cb-sensitive-data` (CloudBank brand, parameterized): "Working with sensitive data in the cloud", three steps (know what you have, reduce the risk, plan who runs the secure system) and a box that sends the audience to their department and institution, then CloudBank, and says that not every CloudBank program allows regulated data. An optional `local-contact` param names a local office. Checked at 1920×1080, 1600×1200, 1440×900, 1366×768, 1280×720 and 1024×768.
 
 ### Changed
+- Catalog slide `cb-title` (now 1.2.0): the default title is "Accelerating Discovery in the Commercial Cloud for Science & Engineering", and the partner band shows the Texas A&M University logo (official all-white version) in place of the San Diego Supercomputer Center logo.
 - The catalog version is now 3.1.0: one slide was added. Nothing was removed, so decks pinned to 3.0.0 keep working.
 
 ## [0.7.0] — 2026-11-06

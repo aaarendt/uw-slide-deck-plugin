@@ -170,11 +170,11 @@ params:
 ### `cb-title` — CloudBank title slide
 **Kind:** parameterized · **Brand:** cloudbank
 
-The CloudBank counterpart of `uw-title`, with the logos and award credit NSF requires: the CloudBank and NSF logos with "NSF Awards: 1925001 & 2505560" at the top, title and subtitle centre, presenter details below, and a Deep Navy band of partner logos (SDSC, UC San Diego, University of Washington, UC Berkeley, Strategic Blue) along the bottom. The logos and award line are fixed; they ship in the slide's `assets/` folder and are copied into the deck when it resolves.
+The CloudBank counterpart of `uw-title`, with the logos and award credit NSF requires: the CloudBank and NSF logos with "NSF Awards: 1925001 & 2505560" at the top, title and subtitle centre, presenter details below, and a Deep Navy band of partner logos (Texas A&M, UC San Diego, University of Washington, UC Berkeley, Strategic Blue) along the bottom. The logos and award line are fixed; they ship in the slide's `assets/` folder and are copied into the deck when it resolves.
 
 | Param | Required | Default |
 |-------|----------|---------|
-| `title` | yes | `"Presentation Title"` |
+| `title` | yes | `"Accelerating Discovery in the Commercial Cloud for Science & Engineering"` |
 | `subtitle` | no | hidden when empty |
 | `presenter` | no | `""` |
 | `affiliation` | no | hidden when empty |
