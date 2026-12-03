@@ -345,7 +345,8 @@ The catalog is a set of pre-made, vetted slides that any deck can include by ID 
 | `cb-title` | Title slide: title, subtitle, presenter, affiliation, date | cloudbank |
 | `cb-why-cloud` | Why use the cloud for research: six things it makes possible | cloudbank |
 | `cb-what-weve-heard` | Four paraphrased researcher quotes about the friction of cloud | cloudbank |
-| `cb-eligibility` | Who can lead a project; good and poor fits | cloudbank |
+| `cb-eligibility` | Who can lead a project; no external grant needed; no cost to the researcher | cloudbank |
+| `cb-recommended-uses` | Is your project a good fit? Good fits and better-elsewhere workloads | cloudbank |
 | `cb-what-is` | What CloudBank is and who runs it | cloudbank |
 | `cb-research-and-classroom` | The two offerings side by side: Research and Classroom | cloudbank |
 | `cb-why-choose` | What you get with a CloudBank account | cloudbank |

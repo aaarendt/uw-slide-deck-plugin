@@ -880,7 +880,7 @@ class TestAgenda(unittest.TestCase):
         labels, _, _, _ = self._agenda(["eligibility"], {
             "eligibility": "---\nid: eligibility\nuse: catalog/cb-eligibility\n---\n",
         })
-        self.assertEqual(labels, ["Eligibility and recommended uses"])
+        self.assertEqual(labels, ["Who is eligible"])
 
     def test_hidden_section_left_out(self):
         labels, _, _, _ = self._agenda(["a", "b"], {

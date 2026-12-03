@@ -228,14 +228,36 @@ use: catalog/cb-what-weve-heard
 
 ---
 
-### `cb-eligibility` — CloudBank eligibility and recommended uses
+### `cb-eligibility` — CloudBank eligibility
 **Kind:** verbatim · **Brand:** cloudbank
 
-> **Program policy wording.** Re-check against the ACCESS allocations policy and CloudBank's request-access page whenever either changes. The slide's `slide.md` lists its sources.
+> **Program policy wording.** Re-check against the ACCESS allocations policy, CloudBank's request-access page and cloudbank.org whenever they change. The slide's `slide.md` lists its sources.
 
-Who can lead a project and what CloudBank is for: a who/what criteria strip, then "Good fit" and "Better elsewhere" columns. The full original wording of both sources is in the speaker notes. No params; eject to customise.
+Who can apply and what it costs: a who/what criteria strip, two short points (no external grant needed to apply; graduate students can lead Explore or Discover projects with their advisor as co-PI) and a band saying cloud computing is at no cost to the researcher because NSF sponsors access through ACCESS and the NAIRR Pilot. The ACCESS eligibility rule is quoted word for word in the speaker notes. Place `cb-recommended-uses` right after it. No params; eject to customise.
 
 ```markdown
+---
+id: eligibility
+use: catalog/cb-eligibility
+---
+```
+
+---
+
+### `cb-recommended-uses` — Is your project a good fit?
+**Kind:** verbatim · **Brand:** cloudbank
+
+> **Program policy wording.** Re-check against CloudBank's request-access page and LLM access page whenever either changes. The slide's `slide.md` lists its sources.
+
+Which workloads CloudBank is for: a "Good fit" column of six uses (small-scale research production services, modest-scale AI and LLM workloads, testing software scalability, unique hardware or cloud services, distributed-cloud and network studies, hosting tools, datasets and gateways) and a "Better elsewhere" column (large-scale compute, GPU-intensive workloads) that sends those workloads to on-premises ACCESS or NAIRR resources. The speaker notes quote CloudBank's recommended-use text word for word and add notes on LLM services. Place it right after `cb-eligibility`. No params; eject to customise.
+
+```markdown
+---
+id: recommended-uses
+use: catalog/cb-recommended-uses
+---
+```
+
 ---
 id: eligibility
 use: catalog/cb-eligibility

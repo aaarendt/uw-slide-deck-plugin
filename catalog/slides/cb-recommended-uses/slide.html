@@ -1,0 +1,175 @@
+<section data-slide="cb-recommended-uses"
+         data-layout="catalog"
+         data-catalog="cb-recommended-uses@1.0.0"
+         aria-label="{{aria-label}}"
+         class="slide">
+
+  <div class="layout">
+    <h1>Is your project a good fit?</h1>
+
+    <div class="columns">
+      <div class="column">
+        <h2>Good fit</h2>
+        <ul>
+          <li>Small-scale research production services</li>
+          <li>Modest-scale AI and LLM workloads</li>
+          <li>Testing software scalability</li>
+          <li>Unique hardware or cloud services</li>
+          <li>Distributed-cloud and network studies</li>
+          <li>Hosting tools, datasets and gateways</li>
+        </ul>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <div class="column">
+        <h2>Better elsewhere</h2>
+        <ul>
+          <li>Large-scale compute</li>
+          <li>GPU-intensive workloads</li>
+        </ul>
+        <p class="redirect">Use on-premises ACCESS or NAIRR resources instead</p>
+      </div>
+    </div>
+
+    <p class="source">Sources:
+      <a href="https://www.cloudbank.org/request-access-commercial-cloud-resources">CloudBank recommended uses</a> ·
+      <a href="https://www.cloudbank.org/training/llm">CloudBank LLM access</a></p>
+  </div>
+
+  <aside class="notes">
+    RECOMMENDED USES. CloudBank's request-access page, verbatim: "CloudBank may
+    be leveraged for, but is not limited to, the following use cases:
+    supporting small-scale research production infrastructure that leverages
+    commercial cloud tools to deliver highly available and resilient services;
+    supporting AI workloads that are modest in scale and well-suited to
+    commercial cloud platforms; validating and testing the scalability of
+    software tools or systems under realistic cloud conditions; accessing
+    unique hardware or specialized cloud tools and services; studying the
+    behavior of regionally or globally distributed cloud environments,
+    including network performance and latency; and hosting community tools,
+    datasets, or science gateways." And: "CloudBank is not intended to support
+    large-scale compute or GPU-intensive workloads, which can be executed more
+    cost-effectively on other on-premises ACCESS/NAIRR resources."
+    On LLMs: LLM services are reachable through CloudBank on the commercial
+    clouds; CloudBank's LLM access page lists the models and the ways to
+    connect. That page warns that some frontier models may be unavailable on
+    CloudBank AWS accounts, so if you need one right away, ask CloudBank about
+    Azure or Google Cloud instead. "Modest-scale" still applies to LLM work.
+  </aside>
+
+  <style>
+    section[data-slide="cb-recommended-uses"] {
+      --bg: var(--slide-bg-light);
+      --fg: var(--slide-text);
+      --fg-muted: var(--slide-text-muted);
+      --head: var(--slide-heading);
+      background: var(--bg);
+      color: var(--fg);
+      position: relative;
+      text-align: left;
+    }
+
+    section[data-slide="cb-recommended-uses"]::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: var(--slide-accent-size);
+      background: var(--slide-accent);
+    }
+
+    section[data-slide="cb-recommended-uses"] .layout {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 6vw, 7.5rem) clamp(3.5rem, 6vw, 6rem);
+    }
+
+    section[data-slide="cb-recommended-uses"] h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 3.6vw, 3.5rem);
+      font-weight: var(--slide-heading-weight);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      text-transform: var(--slide-heading-transform);
+      color: var(--head);
+      margin: 0 0 var(--space-5);
+    }
+
+    section[data-slide="cb-recommended-uses"] .columns {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 3fr 2px 2fr;
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: start;
+    }
+
+    section[data-slide="cb-recommended-uses"] .column {
+      min-width: 0;
+      font-size: clamp(1.5rem, 2.1vw, 2.375rem);
+      line-height: 1.35;
+    }
+
+    section[data-slide="cb-recommended-uses"] .divider {
+      align-self: stretch;
+      background: var(--slide-accent);
+    }
+
+    section[data-slide="cb-recommended-uses"] h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.9vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--head);
+      margin: 0 0 var(--space-4);
+    }
+
+    section[data-slide="cb-recommended-uses"] ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    section[data-slide="cb-recommended-uses"] li {
+      position: relative;
+      padding-left: 1.4em;
+      margin: 0 0 var(--space-3);
+    }
+
+    section[data-slide="cb-recommended-uses"] li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.5em;
+      width: 0.55em;
+      height: 0.55em;
+      border-radius: 50%;
+      background: var(--slide-accent);
+    }
+
+    section[data-slide="cb-recommended-uses"] .redirect {
+      font-weight: 600;
+      color: var(--head);
+      margin: var(--space-3) 0 0;
+    }
+
+    section[data-slide="cb-recommended-uses"] .source {
+      position: absolute;
+      left: clamp(2rem, 6vw, 7.5rem);
+      right: clamp(2rem, 6vw, 7.5rem);
+      bottom: clamp(1rem, 2.5vw, 2.5rem);
+      font-size: clamp(1rem, 1.1vw, 1.25rem);
+      line-height: 1.3;
+      color: var(--fg-muted);
+      margin: 0;
+    }
+
+    section[data-slide="cb-recommended-uses"] .source a {
+      color: var(--slide-accent);
+      text-underline-offset: 0.15em;
+    }
+  </style>
+</section>

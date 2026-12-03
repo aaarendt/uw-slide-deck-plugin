@@ -10,12 +10,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Ver
 
 ### Added
 - Catalog slide `cb-sensitive-data` (CloudBank brand, parameterized): "Working with sensitive data in the cloud", three steps (know what you have, reduce the risk, plan who runs the secure system) and a box that sends the audience to their department and institution, then CloudBank, and says that not every CloudBank program allows regulated data. An optional `local-contact` param names a local office. Checked at 1920×1080, 1600×1200, 1440×900, 1366×768, 1280×720 and 1024×768.
+- Catalog slide `cb-recommended-uses` 1.0.0 (CloudBank brand, verbatim): "Is your project a good fit?", split out of `cb-eligibility`. A "Good fit" column of six uses and a "Better elsewhere" column (large-scale compute, GPU-intensive workloads) with a line sending those to on-premises ACCESS or NAIRR resources. It adds small-scale research production services, and "modest-scale AI and LLM workloads" in place of "modest-scale AI workloads". The speaker notes quote CloudBank's current recommended-use text and its "not intended" sentence word for word and add notes on LLM services.
 
 ### Changed
+- Catalog slide `cb-eligibility` is now 2.0.0 and no longer shows recommended uses: it is "Who is eligible", with the who/what strip, two points (no external grant needed; graduate students can lead Explore or Discover projects with their advisor as co-PI) and a band saying cloud computing is at no cost to the researcher. **Decks that use `catalog/cb-eligibility` and want the good-fit and better-elsewhere columns must add a slide with `use: catalog/cb-recommended-uses`**, usually right after it. Its agenda label changes from "Eligibility and recommended uses" to "Who is eligible". The ACCESS eligibility quotation in its notes is updated to the current policy wording.
 - Catalog slide `cb-what-is` (now 1.1.1): the "Run by" line and speaker notes now name "University of Washington (eScience Institute)" instead of "UW eScience".
 - Catalog slide `cb-why-cloud` (now 1.1.0): "Share reproducible environments" is now "Share data and environments", so the slide covers sharing data with collaborators as well as a common setup. The speaker notes name shared cloud storage examples and point to the sensitive data slide for restricted data.
 - Catalog slide `cb-title` (now 1.2.0): the default title is "Accelerating Discovery in the Commercial Cloud for Science & Engineering", and the partner band shows the Texas A&M University logo (official all-white version) in place of the San Diego Supercomputer Center logo.
-- The catalog version is now 3.1.0: one slide was added. Nothing was removed, so decks pinned to 3.0.0 keep working.
+- The catalog version is now 3.2.0: two slides were added (`cb-sensitive-data` and `cb-recommended-uses`) and `cb-eligibility` changed (see above). No slide was removed, so decks pinned to 3.0.0 or 3.1.0 keep working.
 
 ## [0.7.0] — 2026-11-06
 
