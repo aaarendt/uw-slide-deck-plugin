@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Ver
 
 ## [Unreleased]
 
+### Added
+- Catalog slide `cb-sensitive-data` (CloudBank brand, parameterized): "Working with sensitive data in the cloud", three steps (know what you have, reduce the risk, plan who runs the secure system) and a box that sends the audience to their department and institution, then CloudBank, and says that not every CloudBank program allows regulated data. An optional `local-contact` param names a local office. Checked at 1920×1080, 1600×1200, 1440×900, 1366×768, 1280×720 and 1024×768.
+
+### Changed
+- The catalog version is now 3.1.0: one slide was added. Nothing was removed, so decks pinned to 3.0.0 keep working.
+
 ## [0.7.0] — 2026-11-06
 
 `/uw-slides:generate-slides` no longer asks permission for every command, read and write. New decks come with Claude Code permission rules, and `/uw-slides:update-deck` adds them to existing decks. **In existing decks, run `/uw-slides:update-deck`.** It shows the rules it will add and keeps everything already in your settings. The corrected `setup-reveal.sh` comes with it, so run `/uw-slides:update-deck` there once for both (see Fixed).

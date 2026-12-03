@@ -372,6 +372,28 @@ use: catalog/cb-rule-of-thumb-costs
 
 ---
 
+### `cb-sensitive-data` — Sensitive data
+**Kind:** parameterized · **Brand:** cloudbank
+
+> **Check with CloudBank.** Program rules for sensitive data differ and change. The slide's `slide.md` lists the sources.
+
+"Working with sensitive data in the cloud": three steps (know what you have, reduce the risk, plan who runs the secure system) and a box that sends the audience to their institution first, then to CloudBank.
+
+| Param | Required | Default |
+|-------|----------|---------|
+| `local-contact` | no | hidden when empty |
+
+```markdown
+---
+id: sensitive-data
+use: catalog/cb-sensitive-data
+params:
+  local-contact: "Here: the research compliance office, compliance.example.edu"
+---
+```
+
+---
+
 ### `cb-getting-help` — Learning and support
 **Kind:** parameterized · **Brand:** cloudbank
 

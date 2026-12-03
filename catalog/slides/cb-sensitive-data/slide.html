@@ -1,0 +1,106 @@
+<section data-slide="cb-sensitive-data"
+         data-layout="catalog"
+         data-catalog="cb-sensitive-data@1.0.0"
+         aria-label="{{aria-label}}"
+         class="slide">
+
+  <div class="layout">
+    <p class="eyebrow">Sensitive &amp; regulated data</p>
+    <h1>Working with sensitive data in the cloud</h1>
+
+    <ol class="steps">
+      <li><h2>Know what you have</h2><p>Find out which rules and agreements cover your data.</p></li>
+      <li><h2>Reduce the risk</h2><p>Where you can, remove identifying details.</p></li>
+      <li><h2>Plan who runs the secure system</h2><p>Your institution, a specialist provider or your own team.</p></li>
+    </ol>
+
+    <div class="contact">
+      <p><strong>Start with your department and institution.</strong> Then talk with CloudBank, which can partner and consult. Not every CloudBank program allows regulated data, so check before you request resources or move any data.</p>
+      <p class="local">{{local-contact}}</p>
+    </div>
+  </div>
+
+  <aside class="notes">
+    SENSITIVE DATA. Don't start by asking CloudBank to help you post sensitive
+    data. Start with your department and institution.
+    Know what you have: examples are health records (HIPAA), controlled
+    unclassified information (CUI), NIH controlled-access genomic data,
+    export-controlled data, and anything under an IRB protocol or data use
+    agreement.
+    Reduce the risk: properly de-identified data may face fewer rules, but
+    de-identifying is itself work on sensitive data, and agreements may still
+    apply. It mainly concerns data about people.
+    Plan who runs the secure system: your institution may have an approved
+    one, a specialist team can set one up and run it, or your own team can,
+    with institutional approval. Security tools are only part of the work:
+    roles, policies, training and incident response matter as much. Not every
+    option runs through CloudBank.
+    CloudBank: NAIRR request guidance does not allow regulated data. ACCESS
+    projects must declare sensitive data in the request and get explicit
+    approval; CloudBank partners regulated projects with the Sherlock team at
+    the San Diego Supercomputer Center. Questions: help@cloudbank.org.
+  </aside>
+
+  <style>
+    section[data-slide="cb-sensitive-data"] {
+      --bg: var(--slide-bg-light);
+      --fg: var(--slide-text);
+      --fg-muted: var(--slide-text-muted);
+      --head: var(--slide-heading);
+      background: var(--bg);
+      color: var(--fg);
+      position: relative;
+      text-align: left;
+    }
+
+    section[data-slide="cb-sensitive-data"]::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: var(--slide-accent-size);
+      background: var(--slide-accent);
+    }
+
+    section[data-slide="cb-sensitive-data"] .layout {
+      flex: 1;
+      height: 100%;
+      box-sizing: border-box;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 6vw, 7.5rem) clamp(2.5rem, 5vw, 5rem);
+    }
+
+    section[data-slide="cb-sensitive-data"] .eyebrow {
+      font-family: var(--font-body);
+      font-size: clamp(1.5rem, 1.5vw, 1.75rem);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--slide-accent);
+      margin: 0 0 var(--space-2);
+    }
+
+    section[data-slide="cb-sensitive-data"] h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 2.95vw, 3.5rem);
+      font-weight: var(--slide-heading-weight);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      text-transform: var(--slide-heading-transform);
+      color: var(--head);
+      margin: 0 0 var(--space-4);
+    }
+
+    section[data-slide="cb-sensitive-data"] .steps { list-style: none; counter-reset: step; padding: 0; margin: 0 0 var(--space-3); }
+    section[data-slide="cb-sensitive-data"] .steps li { counter-increment: step; position: relative; padding-left: 3.5rem; margin: 0 0 var(--space-3); }
+    section[data-slide="cb-sensitive-data"] .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--slide-accent); color: var(--slide-text-on-dark); font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; }
+    section[data-slide="cb-sensitive-data"] h2 { font-family: var(--font-display); font-size: clamp(1.625rem,2.1vw,2.5rem); font-weight: 700; line-height: 1.2; color: var(--head); margin: 0 0 var(--space-1); }
+    section[data-slide="cb-sensitive-data"] .steps p, section[data-slide="cb-sensitive-data"] .contact p { font-size: clamp(1.5rem,1.7vw,2rem); line-height: 1.3; margin: 0; }
+    section[data-slide="cb-sensitive-data"] .contact { padding: var(--space-3) var(--space-4); background: var(--slide-bg-subtle); border-left: 6px solid var(--slide-accent); }
+    section[data-slide="cb-sensitive-data"] .contact .local { font-weight: 700; color: var(--head); }
+    section[data-slide="cb-sensitive-data"] .contact .local:empty { display: none; }
+
+  </style>
+</section>
