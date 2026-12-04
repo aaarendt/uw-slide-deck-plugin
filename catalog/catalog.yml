@@ -20,12 +20,12 @@ cb-recommended-uses: "CloudBank recommended uses: good fit (including modest-sca
 cb-research-and-classroom: "The two CloudBank offerings side by side: Research (cloud accounts for projects) and Classroom (a JupyterHub for teaching)"
 cb-what-is: "CloudBank: A Managed Service to Simplify Cloud Access. A diagram of a researcher, CloudBank (opens accounts, pays from the award, tracks spending) and the commercial clouds, plus who runs it"
 cb-why-choose: "What you get with a CloudBank account: billing handled (no card, one bill, spending cap, grant dollars) and accounts handled (set up for you, one login, collaborators, add clouds later)"
+cb-getting-help: "Where to get help with CloudBank: video tutorials and the CloudBank Catalog, monthly office hours and the community forum, and help@cloudbank.org"
 cb-award-tiers: "CloudBank grant award tiers (Explore, Discover, Accelerate): dollar ranges, averages, who each fits"
 cb-process: "CloudBank onboarding process: four steps from cost estimate to onboarding, ending with working in the cloud, in about a week"
 cb-by-the-numbers: "CloudBank usage figures: research projects, dollars allocated, classrooms, awards by tier and the top research fields, for a stated period"
 cb-rule-of-thumb-costs: "Rule-of-thumb cloud prices: a $1/hour workstation or GPU machine, storing and downloading 1 TB, and what a machine left on for a month costs"
 cb-sensitive-data: "Working with sensitive data in the cloud: know which rules cover your data, reduce the risk, plan who runs the secure system, and start with your institution before talking with CloudBank"
-cb-getting-help: "Where to get help with CloudBank: video tutorials and the CloudBank Catalog, monthly office hours and the community forum, and help@cloudbank.org"
 cb-nairr: "CloudBank through the NAIRR Pilot: how it differs from ACCESS (AI focus, all-U.S. team, cash awards, longer review) and the three steps to request it"
 
 # Ordered list of slide IDs included in this catalog.
@@ -43,10 +43,10 @@ slides:
   - cb-what-is
   - cb-research-and-classroom
   - cb-why-choose
+  - cb-getting-help
   - cb-award-tiers
   - cb-process
   - cb-nairr
   - cb-by-the-numbers
   - cb-rule-of-thumb-costs
   - cb-sensitive-data
-  - cb-getting-help

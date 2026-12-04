@@ -312,7 +312,13 @@ use: catalog/cb-why-choose
 
 ---
 
-### `cb-award-tiers` — Grant award tiers
+### `cb-getting-help` — Learning and support
+**Kind:** parameterized · **Brand:** cloudbank
+
+Where to get help, headed "We're here to help you succeed in the cloud": "Learn at your own pace" (video tutorials, the CloudBank Catalog) and "Talk to us" (office hours, monthly on Zoom or by arrangement; the community forum), each with its web address, and help@cloudbank.org in a "Questions?" band at the bottom. Place it early, right after `cb-why-choose`; for the help address at the end of a talk, set `email` on `thank-you`.
+
+| Param | Required | Default |
+|-----### `cb-award-tiers` — Grant award tiers
 **Kind:** verbatim · **Brand:** cloudbank
 
 > **Program policy wording.** Re-check against CloudBank's current pages when they change. The slide's `slide.md` lists its sources.
@@ -416,13 +422,7 @@ params:
 
 ---
 
-### `cb-getting-help` — Learning and support
-**Kind:** parameterized · **Brand:** cloudbank
-
-Where to get help, for the end of a CloudBank talk: "Learn on your own" (video tutorials, the CloudBank Catalog) and "Ask a person" (monthly office hours, the community forum), each with its web address, and help@cloudbank.org in a band at the bottom.
-
-| Param | Required | Default |
-|-------|----------|---------|
+--|----------|---------|
 | `next-office-hours` | no | hidden when empty |
 
 ```markdown
