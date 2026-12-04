@@ -3,7 +3,7 @@ id: cb-getting-help
 description: "Where to get help with CloudBank: video tutorials and the CloudBank Catalog, monthly office hours and the community forum, and help@cloudbank.org"
 kind: parameterized
 brand: cloudbank
-version: "1.0.0"
+version: "1.1.0"
 owner: aaarendt
 params:
   next-office-hours: ""
@@ -11,16 +11,19 @@ params:
 
 # Description
 
-A "Learning and support" slide for the end of a CloudBank talk, after the
-how-to-apply slides (`cb-process`, `cb-nairr`) and before `thank-you`. It
-answers the "I don't have time to learn all this" quote on
-`cb-what-weve-heard`.
+A "Learning and support" slide headed "We're here to help you succeed in the
+cloud". Place it early in a CloudBank talk, right after `cb-why-choose`, so the
+audience knows help exists before the how-to-apply slides (`cb-award-tiers`,
+`cb-process`, `cb-nairr`). Version 1.0.0 was meant for the end of the talk,
+before `thank-you`; a presenter who wants the help address on screen at the
+end can set `email` on `thank-you`. It answers the "I don't have time to learn
+all this" quote on `cb-what-weve-heard`.
 
-The help is ordered by how people look for it. The left column, "Learn on your
-own", has the video tutorials (Cloud 101 and the Cloud Clinics) and the
-CloudBank Catalog. The right column, "Ask a person", has the monthly office
-hours and the community forum. A shaded band at the bottom gives
-help@cloudbank.org. Every item shows its web address, so the audience can act
+The help is ordered by how people look for it. The left column, "Learn at your
+own pace", has the video tutorials (Cloud 101 and the Cloud Clinics) and the
+CloudBank Catalog. The right column, "Talk to us", has the office
+hours ("Monthly on Zoom, or by arrangement") and the community forum. A shaded
+band at the bottom, labelled "Questions?", gives help@cloudbank.org. Every item shows its web address, so the audience can act
 on the slide; the icons are original line icons (inline SVG, decorative,
 `aria-hidden`) in the style of `cb-why-cloud`.
 
@@ -41,12 +44,21 @@ the number before adding it here.
 
 ## Tags
 
-cloudbank, help, support, office-hours, training, videos, forum, contact, closing
+cloudbank, help, support, office-hours, training, videos, forum, contact
 
 ## Sources
 
 Content proposed by the slide owner on 2026-11-03, with the addresses supplied
 by the owner and checked against these pages on 2026-11-03.
+
+Version 1.1.0 (2026-12-04) changed the wording: the heading "We're here to help
+you succeed in the cloud", the column headings "Learn at your own pace" and
+"Talk to us", the band label "Questions?", and the office hours text "Monthly
+on Zoom, or by arrangement" (the 10 to 11 am Pacific time and "draft proposal"
+are no longer on the slide; the time stays in the speaker notes). "By
+arrangement" is not on the pages below. It was confirmed by the slide owner
+(aaarendt) on 2026-12-04: the team schedules other times, and people ask by
+emailing help@cloudbank.org. Re-confirm it if the office hours change.
 
 - Video tutorials page: Cloud 101 (6 videos) and Cloud Clinics: Deep Dives
   (12 videos), all on YouTube. "About every month" for new Cloud Clinics: from

@@ -381,9 +381,9 @@ params:
 ### `cb-rule-of-thumb-costs` — Rule-of-thumb cloud costs
 **Kind:** verbatim · **Brand:** cloudbank
 
-> **Prices change.** Re-check every row against current AWS on-demand prices when the slide is revised. The slide's `slide.md` lists the figures and sources.
+> **Prices change.** Re-check every figure against current AWS on-demand prices when the slide is revised. The slide's `slide.md` lists the figures and sources.
 
-Round-number prices in two columns, Compute (laptop-class VM, workstation, A10G GPU) and Storage and data (hot storage, cold archive, egress), each with a concrete example, and a callout on what a $1/hour machine costs if left on for a month. No params; eject to customise.
+Three large price tiles under the lede "A few numbers to anchor your estimate": $1/hour for a powerful workstation or a single-GPU machine (the A10G example), $23/month for storing 1 TB you use often, and $90 for downloading 1 TB out of the cloud. A callout gives what a $1/hour machine costs if left on for a month. The laptop-class VM price, instance types, spot and quota advice, cold archive and upload details are in the speaker notes only. No params; eject to customise.
 
 ```markdown
 ---
