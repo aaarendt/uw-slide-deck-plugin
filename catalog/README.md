@@ -289,7 +289,49 @@ CloudBank Research and CloudBank Classroom side by side: a table with each offer
 
 ```markdown
 ---
-id: research-and-classroom
+i### `cb-classroom-reach` — Classrooms across the country use CloudBank
+**Kind:** parameterized · **Brand:** cloudbank
+
+> **Program figures.** The defaults are rounded from CloudBank Classroom's 2026 allocations (39 institutions, 2,011 students). Update them and bump the slide's `version` when new figures are published; a deck can set newer ones in its brief meanwhile. The slide's `slide.md` lists the source and the photo's credit and license.
+
+Text on the left, a classroom photo filling the right half: two large figures (schools and students) and the line "Community colleges, universities and high schools, from California to New York". The speaker notes say community colleges are the main story and suggest rounded figures. Place it after `cb-research-and-classroom`. The photo is credited on the slide (CC BY 4.0); keep the credit if you eject it.
+
+| Param | Required | Default |
+|-------|----------|---------|
+| `schools` | no | `"Nearly 40"` |
+| `students` | no | `"About 2,000"` |
+| `period` | no | `"2026"` |
+
+```markdown
+---
+id: classroom-reach
+use: catalog/cb-classroom-reach
+params:
+  schools: "Nearly 40"
+  students: "About 2,000"
+  period: "2026"
+---
+```
+
+---
+
+### `cb-classroom-features` — You teach. CloudBank runs the hub.
+**Kind:** verbatim · **Brand:** cloudbank
+
+> **Program wording.** Re-check against the ACCESS CloudBank Classroom page and CloudBank's educators page whenever either changes. The slide's `slide.md` lists its sources.
+
+A diagram of how a Classroom course runs, drawn in HTML and CSS: a "You teach" box (prepare notebooks, share a link, grade submissions) and a "Students learn" box (open the link and log in, work in the browser, submit finished work), with an "Assignment link" arrow one way and "Completed work" the other, above a band, "CloudBank runs the hub" (university login, computing and storage, setup and support). A hidden text description covers the whole flow. The notes cover nbgitpuller, JupyterLab and RStudio, Otter Grader and applying for an Explore ACCESS allocation. No params; eject to customise.
+
+```markdown
+---
+id: classroom-features
+use: catalog/cb-classroom-features
+---
+```
+
+---
+
+d: research-and-classroom
 use: catalog/cb-research-and-classroom
 ---
 ```

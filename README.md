@@ -349,6 +349,8 @@ The catalog is a set of pre-made, vetted slides that any deck can include by ID 
 | `cb-recommended-uses` | Is your project a good fit? Good fits and better-elsewhere workloads | cloudbank |
 | `cb-what-is` | What CloudBank is and who runs it | cloudbank |
 | `cb-research-and-classroom` | The two offerings side by side: Research and Classroom | cloudbank |
+| `cb-classroom-reach` | Classrooms across the country use CloudBank: schools and students, beside a photo | cloudbank |
+| `cb-classroom-features` | How Classroom works: you teach, students learn, CloudBank runs the hub | cloudbank |
 | `cb-why-choose` | What you get with a CloudBank account | cloudbank |
 | `cb-getting-help` | Where to get help: videos, office hours, forum, help email | cloudbank |
 | `cb-award-tiers` | Grant award tiers (Explore, Discover, Accelerate) | cloudbank |

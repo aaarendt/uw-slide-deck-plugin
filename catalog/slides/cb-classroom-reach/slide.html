@@ -1,0 +1,159 @@
+<section data-slide="cb-classroom-reach"
+         data-layout="catalog"
+         data-catalog="cb-classroom-reach@1.0.0"
+         aria-label="{{aria-label}}"
+         class="slide">
+
+  <div class="layout">
+    <h1>Classrooms across the country use CloudBank</h1>
+
+    <ul class="stats">
+      <li>
+        <span class="num">{{schools}}</span>
+        <span class="label">schools</span>
+      </li>
+      <li>
+        <span class="num">{{students}}</span>
+        <span class="label">students</span>
+      </li>
+    </ul>
+
+    <p class="reach">Community colleges, universities and high schools, from California to New York</p>
+
+    <p class="source">Source: CloudBank Classroom allocations, {{period}}<br>
+      Photo: eScience Institute, University of Washington, CC BY 4.0</p>
+  </div>
+
+  <div class="photo">
+    <img src="assets/classroom.jpg" alt="People working on laptops at tables in a large classroom, with wall monitors showing notebooks">
+  </div>
+
+  <aside class="notes">
+    CLASSROOMS ACROSS THE COUNTRY USE CLOUDBANK. {{schools}} schools and
+    {{students}} students used CloudBank Classroom ({{period}}). Round the
+    figures when you say them. Community colleges are the main story: most of
+    the schools and most of the students are community colleges, with
+    universities and some high schools making up the rest, from California to
+    New York. Optional example: a partnership with 2i2c has extended the hub to
+    community colleges that could not run such a system themselves (see the
+    notes on the two ways to use CloudBank). Re-check the figures with
+    CloudBank before a talk, and set newer ones in the brief when they are
+    published.
+  </aside>
+
+  <style>
+    section[data-slide="cb-classroom-reach"] {
+      --bg: var(--slide-bg-light);
+      --fg: var(--slide-text);
+      --fg-muted: var(--slide-text-muted);
+      --head: var(--slide-heading);
+      background: var(--bg);
+      color: var(--fg);
+      position: relative;
+      text-align: left;
+    }
+
+    section[data-slide="cb-classroom-reach"]::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: var(--slide-accent-size);
+      background: var(--slide-accent);
+      z-index: 1;
+    }
+
+    section[data-slide="cb-classroom-reach"] .layout {
+      flex: 0 0 50%;
+      width: 50%;
+      height: 100%;
+      box-sizing: border-box;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(2.5rem, 5vw, 5rem) clamp(1.5rem, 3.5vw, 4.5rem) clamp(1rem, 2.5vw, 2.5rem) clamp(2rem, 6vw, 7.5rem);
+    }
+
+    section[data-slide="cb-classroom-reach"] h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 2.95vw, 3.5rem);
+      font-weight: var(--slide-heading-weight);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      text-transform: var(--slide-heading-transform);
+      text-wrap: balance;
+      color: var(--head);
+      margin: 0 0 var(--space-3);
+    }
+
+    section[data-slide="cb-classroom-reach"] .stats {
+      list-style: none;
+      margin: 0 0 var(--space-3);
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    section[data-slide="cb-classroom-reach"] .stats li {
+      min-width: 0;
+      background: var(--slide-bg-subtle);
+      border-left: var(--slide-accent-size) solid var(--slide-accent);
+      padding: var(--space-1) var(--space-4);
+    }
+
+    section[data-slide="cb-classroom-reach"] .num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, min(4.4vw, 8vh), 5.25rem);
+      font-weight: 800;
+      line-height: 1.05;
+      text-wrap: balance;
+      color: var(--head);
+    }
+
+    section[data-slide="cb-classroom-reach"] .label {
+      display: block;
+      font-size: clamp(1.5rem, 1.9vw, 2.25rem);
+      line-height: 1.2;
+      color: var(--fg-muted);
+    }
+
+    section[data-slide="cb-classroom-reach"] .reach {
+      font-size: clamp(1.5rem, 1.7vw, 2rem);
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    section[data-slide="cb-classroom-reach"] .source {
+      margin: auto 0 0;
+      padding-top: var(--space-2);
+      font-size: clamp(1rem, 1.1vw, 1.25rem);
+      line-height: 1.3;
+      color: var(--fg-muted);
+    }
+
+    section[data-slide="cb-classroom-reach"] .photo {
+      flex: 0 0 50%;
+      width: 50%;
+      height: 100%;
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    section[data-slide="cb-classroom-reach"] .photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      object-fit: cover;
+      object-position: 55% 50%;
+      border: 0;
+      box-shadow: none;
+    }
+  </style>
+</section>
