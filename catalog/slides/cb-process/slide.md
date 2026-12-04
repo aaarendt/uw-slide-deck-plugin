@@ -1,9 +1,9 @@
 ---
 id: cb-process
-description: "CloudBank onboarding process: four steps from cost estimate to onboarding, ending with working in the cloud, in under a week"
+description: "CloudBank onboarding process: four steps from cost estimate to onboarding, ending with working in the cloud, in about a week"
 kind: verbatim
 brand: cloudbank
-version: "1.0.0"
+version: "1.0.1"
 owner: aaarendt
 ---
 

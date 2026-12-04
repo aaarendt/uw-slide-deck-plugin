@@ -3,7 +3,7 @@ id: cb-nairr
 description: "CloudBank through the NAIRR Pilot: how it differs from ACCESS (AI focus, all-U.S. team, cash awards, longer review) and the three steps to request it"
 kind: verbatim
 brand: cloudbank
-version: "1.1.0"
+version: "1.1.1"
 owner: aaarendt
 ---
 
@@ -49,7 +49,7 @@ Checked against the pages below on 2026-11-03.
   dollars, and the owner's "CloudBank Allocations (Oct'25 - Oct'26)" report
   (2026-11-03) records about 20 NAIRR Pilot awards transitioned after vendor
   credits expired on 2026-06-30.
-- The ACCESS comparison ("under a week") comes from `cb-process`.
+- The ACCESS comparison ("about a week") comes from `cb-process`.
 
 The NAIRR Pilot pages now say "SI" (super intelligence) where they used to
 say "AI". This slide keeps "AI" throughout, by the slide owner's decision on
