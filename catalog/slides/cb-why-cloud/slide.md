@@ -1,9 +1,9 @@
 ---
 id: cb-why-cloud
-description: "Why use the cloud for research: data access, on-demand scale, parallel runs, LLMs, shared environments, hosted services"
+description: "Why use the cloud for research: data access, on-demand scale, parallel runs, LLMs, shared data and environments, hosted services"
 kind: parameterized
 brand: cloudbank
-version: "1.0.1"
+version: "1.1.0"
 owner: aaarendt
 params:
   lead: ""
@@ -18,7 +18,7 @@ line icon (inline SVG, decorative, `aria-hidden`) in a tinted circle, in the
 same style as `cb-why-choose`. No logos and no copied artwork.
 
 The six items: bring compute to the data, scale up on demand, run in parallel,
-use and deploy LLMs, share reproducible environments, host research services.
+use and deploy LLMs, share data and environments, host research services.
 The on-slide text is short to fit the 1.5rem minimum font size; the speaker
 notes give a fuller explanation of each, with example services the presenter
 can name (no provider names appear on the slide itself).
@@ -34,7 +34,7 @@ it, set `title:` in the brief (agenda label) or eject the slide.
 
 ## Tags
 
-cloudbank, why-cloud, motivation, benefits, gpu, llm, reproducibility, program
+cloudbank, why-cloud, motivation, benefits, gpu, llm, data-sharing, reproducibility, program
 
 ## Sources
 

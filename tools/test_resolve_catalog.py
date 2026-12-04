@@ -727,7 +727,7 @@ class TestBrandMismatchWarning(unittest.TestCase):
         self.assertEqual(result, 0)
         self.assertNotIn("may render incorrectly", buf.getvalue())
         out = _read(os.path.join(self.tmpdir, "content", "title.html"))
-        self.assertIn('data-catalog="cb-title@1.1.0"', out)
+        self.assertIn('data-catalog="cb-title@1.2.0"', out)
         self.assertIn('data-slide="title"', out)
         self.assertNotIn("cb-title\"]", out)
         self.assertNotIn("{{", out)
@@ -740,7 +740,7 @@ class TestBrandMismatchWarning(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(
             self.tmpdir, "assets", "images", "catalog-cb-title", "cloudbank.png")))
         # the section's aria-label is rewritten; the partner list keeps its own
-        self.assertIn('aria-label="Slide 1: Presentation Title"', out)
+        self.assertIn('aria-label="Slide 1: Accelerating Discovery in the Commercial Cloud for Science &amp; Engineering"', out)
         self.assertIn('aria-label="CloudBank partners"', out)
 
     def test_cb_title_in_uw_deck_warns(self):
@@ -880,7 +880,7 @@ class TestAgenda(unittest.TestCase):
         labels, _, _, _ = self._agenda(["eligibility"], {
             "eligibility": "---\nid: eligibility\nuse: catalog/cb-eligibility\n---\n",
         })
-        self.assertEqual(labels, ["Eligibility and recommended uses"])
+        self.assertEqual(labels, ["Who is eligible"])
 
     def test_hidden_section_left_out(self):
         labels, _, _, _ = self._agenda(["a", "b"], {

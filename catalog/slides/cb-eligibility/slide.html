@@ -1,11 +1,11 @@
 <section data-slide="cb-eligibility"
          data-layout="catalog"
-         data-catalog="cb-eligibility@1.0.0"
+         data-catalog="cb-eligibility@2.0.0"
          aria-label="{{aria-label}}"
          class="slide">
 
   <div class="layout">
-    <h1>Eligibility and recommended uses</h1>
+    <h1>Who is eligible</h1>
 
     <dl class="criteria">
       <div>
@@ -18,47 +18,35 @@
       </div>
     </dl>
 
-    <div class="columns">
-      <div class="column">
-        <h2>Good fit</h2>
-        <ul>
-          <li>Modest-scale AI workloads</li>
-          <li>Testing software scalability</li>
-          <li>Unique hardware or cloud services</li>
-          <li>Distributed-cloud and network studies</li>
-          <li>Hosting tools, datasets and gateways</li>
-        </ul>
-      </div>
+    <ul class="points">
+      <li>No external grant needed to apply</li>
+      <li>Graduate students can lead Explore or Discover projects, with their advisor as co-PI</li>
+    </ul>
 
-      <div class="divider" aria-hidden="true"></div>
-
-      <div class="column">
-        <h2>Better elsewhere</h2>
-        <ul>
-          <li>Large-scale compute</li>
-          <li>GPU-intensive workloads</li>
-        </ul>
-        <p class="redirect">Use on-premises ACCESS or NAIRR resources instead</p>
-      </div>
+    <div class="band">
+      <p class="band-title">Cloud computing at no cost to you</p>
+      <p class="band-text">NSF sponsors access through ACCESS and the NAIRR Pilot</p>
     </div>
 
     <p class="source">Sources:
       <a href="https://allocations.access-ci.org/allocations-policy#eligibility">ACCESS allocations policy</a> ·
-      <a href="https://www.cloudbank.org/request-access-commercial-cloud-resources">CloudBank recommended uses</a></p>
+      <a href="https://www.cloudbank.org/request-access-commercial-cloud-resources">CloudBank request access</a> ·
+      <a href="https://www.cloudbank.org/">cloudbank.org</a></p>
   </div>
 
   <aside class="notes">
-    ACCESS eligibility, verbatim: "To qualify to lead an allocated project, you
-    must be a U.S.-based researcher or educator, at the graduate-student level or
-    higher." CloudBank recommended uses, verbatim: the application must have a
-    scientific focus or support a scientific study; AI workloads that are modest
-    in scale; validating and testing the scalability of software tools or
-    systems; accessing unique hardware or specialized cloud tools and services;
-    studying the behavior of regionally or globally distributed cloud
-    environments, including network performance; hosting community tools,
-    datasets, or science gateways. CloudBank is not intended to support
-    large-scale compute or GPU-intensive workloads, which can be executed more
-    cost-effectively on other on-premises ACCESS/NAIRR resources.
+    WHO IS ELIGIBLE. The ACCESS allocations policy, verbatim: "To lead an
+    allocated project, you must be a U.S-based researcher or educator, at the
+    graduate-student level or higher, at any two- or four-year institution of
+    post-secondary education." Projects need a scientific focus, or must support
+    a scientific study. You do not need an external grant to apply, but
+    researchers without merit-reviewed funding are limited to one allocation.
+    Graduate students can lead Explore or Discover projects; their graduate
+    advisor must be on the request as a co-PI. Awards have a dollar limit by
+    tier, and the larger tiers are competitive. NSF sponsors access to
+    commercial cloud resources through ACCESS and the NAIRR Pilot, so the
+    researcher pays nothing for it. For the kinds of project CloudBank suits,
+    see the recommended uses slide.
   </aside>
 
   <style>
@@ -98,15 +86,15 @@
       letter-spacing: -0.01em;
       text-transform: var(--slide-heading-transform);
       color: var(--head);
-      margin: 0 0 var(--space-4);
+      margin: 0 0 var(--space-5);
     }
 
     section[data-slide="cb-eligibility"] .criteria {
       background: var(--slide-bg-subtle);
       border-left: var(--slide-accent-size) solid var(--slide-accent);
-      padding: var(--space-3) var(--space-4);
-      margin: 0 0 var(--space-4);
-      font-size: clamp(1.5rem, 2.1vw, 2rem);
+      padding: var(--space-4) var(--space-5);
+      margin: 0;
+      font-size: clamp(1.5rem, 2.3vw, 2.5rem);
       line-height: 1.35;
     }
 
@@ -116,7 +104,7 @@
     }
 
     section[data-slide="cb-eligibility"] .criteria > div + div {
-      margin-top: var(--space-1);
+      margin-top: var(--space-2);
     }
 
     section[data-slide="cb-eligibility"] dt {
@@ -131,45 +119,22 @@
       min-width: 0;
     }
 
-    section[data-slide="cb-eligibility"] .columns {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: 3fr 2px 2fr;
-      gap: clamp(2rem, 4vw, 4rem);
-      align-items: start;
-    }
-
-    section[data-slide="cb-eligibility"] .column {
-      min-width: 0;
-      font-size: clamp(1.5rem, 2.1vw, 2rem);
-      line-height: 1.35;
-    }
-
-    section[data-slide="cb-eligibility"] .divider {
-      align-self: stretch;
-      background: var(--slide-accent);
-    }
-
-    section[data-slide="cb-eligibility"] h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 2.6vw, 2.5rem);
-      font-weight: 700;
-      line-height: 1.2;
-      color: var(--head);
-      margin: 0 0 var(--space-2);
-    }
-
-    section[data-slide="cb-eligibility"] ul {
+    section[data-slide="cb-eligibility"] .points {
       list-style: none;
-      margin: 0;
+      margin: auto 0;
       padding: 0;
+      font-size: clamp(1.5rem, 2.3vw, 2.5rem);
+      line-height: 1.35;
     }
 
     section[data-slide="cb-eligibility"] li {
       position: relative;
       padding-left: 1.4em;
-      margin: 0 0 var(--space-2);
+      margin: 0 0 var(--space-3);
+    }
+
+    section[data-slide="cb-eligibility"] li:last-child {
+      margin-bottom: 0;
     }
 
     section[data-slide="cb-eligibility"] li::before {
@@ -183,10 +148,29 @@
       background: var(--slide-accent);
     }
 
-    section[data-slide="cb-eligibility"] .redirect {
-      font-weight: 600;
-      color: var(--head);
-      margin: var(--space-3) 0 0;
+    section[data-slide="cb-eligibility"] .band {
+      background: var(--slide-bg-dark);
+      color: var(--slide-text-on-dark);
+      border-radius: 0.5rem;
+      padding: var(--space-5) var(--space-6);
+    }
+
+    section[data-slide="cb-eligibility"] .band p {
+      margin: 0;
+    }
+
+    section[data-slide="cb-eligibility"] .band-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.4vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    section[data-slide="cb-eligibility"] .band-text {
+      margin-top: var(--space-2);
+      font-size: clamp(1.5rem, 2.3vw, 2.5rem);
+      line-height: 1.3;
+      color: var(--slide-text-muted-on-dark);
     }
 
     section[data-slide="cb-eligibility"] .source {

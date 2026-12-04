@@ -3,7 +3,7 @@ id: cb-what-is
 description: "CloudBank: A Managed Service to Simplify Cloud Access. A diagram of a researcher, CloudBank (opens accounts, pays from the award, tracks spending) and the commercial clouds, plus who runs it"
 kind: verbatim
 brand: cloudbank
-version: "1.1.0"
+version: "1.1.1"
 owner: aaarendt
 ---
 
@@ -17,7 +17,8 @@ arrow: opens your accounts, pays from your award, tracks your spending. The
 box stands on the edge of a shaded "Commercial clouds" panel ("where your
 work runs"), and lines fan out from it to AWS, Google Cloud, Microsoft Azure
 and IBM Cloud. Below the diagram, one line at body size says who runs it: UC
-San Diego (SDSC), UC Berkeley and UW eScience, funded by NSF since 2019.
+San Diego (SDSC), UC Berkeley and University of Washington (eScience
+Institute), funded by NSF since 2019.
 
 The headline uses CloudBank's own description ("managed services to simplify
 cloud access", from the 2021 CloudBank paper) rather than "gateway", which in

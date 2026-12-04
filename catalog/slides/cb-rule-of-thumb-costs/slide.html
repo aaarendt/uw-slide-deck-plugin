@@ -1,52 +1,27 @@
 <section data-slide="cb-rule-of-thumb-costs"
          data-layout="catalog"
-         data-catalog="cb-rule-of-thumb-costs@1.0.0"
+         data-catalog="cb-rule-of-thumb-costs@2.0.0"
          aria-label="{{aria-label}}"
          class="slide">
 
   <div class="layout">
     <h1>Rule-of-thumb cloud costs</h1>
-    <p class="lede">What common resources cost, to the nearest round number</p>
+    <p class="lede">A few numbers to anchor your estimate</p>
 
-    <div class="columns">
-      <div class="column">
-        <h2>Compute</h2>
-        <dl class="prices">
-          <div>
-            <dt>10¢<span class="unit">/hour</span></dt>
-            <dd>Laptop-class virtual machine <span class="spec">2 CPUs, 8 GB</span></dd>
-          </div>
-          <div>
-            <dt>$1<span class="unit">/hour</span></dt>
-            <dd>Powerful workstation <span class="spec">16 CPUs, 64 GB</span></dd>
-          </div>
-          <div>
-            <dt>$1<span class="unit">/hour</span></dt>
-            <dd>NVIDIA A10G GPU machine <span class="spec">Spot: about half. Ask for quota first.</span></dd>
-          </div>
-        </dl>
+    <dl class="tiles">
+      <div class="tile">
+        <dt>$1<span class="unit">/hour</span></dt>
+        <dd>A powerful workstation or a single-GPU machine</dd>
       </div>
-
-      <div class="divider" aria-hidden="true"></div>
-
-      <div class="column">
-        <h2>Storage and data</h2>
-        <dl class="prices">
-          <div>
-            <dt>2.3¢<span class="unit">/GB/month</span></dt>
-            <dd>Object storage you use often <span class="spec">1 TB ≈ $23 a month</span></dd>
-          </div>
-          <div>
-            <dt>0.1¢<span class="unit">/GB/month</span></dt>
-            <dd>Cold archive storage <span class="spec">1 TB ≈ $1 a month</span></dd>
-          </div>
-          <div>
-            <dt>9¢<span class="unit">/GB</span></dt>
-            <dd>Downloading data out of the cloud <span class="spec">1 TB ≈ $90</span></dd>
-          </div>
-        </dl>
+      <div class="tile">
+        <dt>$23<span class="unit">/month</span></dt>
+        <dd>Storing 1&nbsp;TB you use often</dd>
       </div>
-    </div>
+      <div class="tile">
+        <dt>$90</dt>
+        <dd>Downloading 1&nbsp;TB out of the cloud</dd>
+      </div>
+    </dl>
 
     <p class="callout">Left on for a month, a $1/hour machine costs about <strong>$730</strong>. Turn it off when you are done.</p>
 
@@ -57,22 +32,27 @@
 
   <aside class="notes">
     RULE-OF-THUMB CLOUD COSTS. These are round numbers to help you estimate,
-    not quotes; the cost calculators give exact figures. Compute: a virtual
-    machine with about the power of a laptop (2 virtual CPUs, 8 GB of memory,
-    for example AWS m7i.large) costs about 10 cents an hour. A powerful
-    workstation (16 virtual CPUs, 64 GB, for example m7i.4xlarge) is about $1
-    an hour. A machine with one NVIDIA A10G GPU (for example g5.xlarge) is also
-    about $1 an hour on demand; spot instances, which the cloud can reclaim at
-    short notice, are often about half that. New accounts usually have a GPU
-    quota of zero, so request a quota increase before you need the GPU.
-    Storage: object storage you read often costs about 2.3 cents per GB per
-    month, so a terabyte is about $23 a month; cold archive storage is about
-    0.1 cents per GB per month, about $1 a terabyte, but takes hours to
-    retrieve and charges for retrieval. Data: downloading data out of the
-    cloud to the internet (egress) costs about 9 cents per GB after the first
-    100 GB each month, so moving a terabyte out is about $90. Uploading is
-    free. The biggest surprise bills come from things left running: a $1/hour
-    machine left on for a month is about $730.
+    not quotes; the cost calculators give exact figures. Three numbers to
+    remember. First, about $1 an hour: a powerful workstation (16 virtual
+    CPUs, 64 GB of memory, for example AWS m7i.4xlarge) costs about $1 an
+    hour on demand. "Single-GPU machine" on the slide means the example here,
+    a machine with one NVIDIA A10G GPU (for example g5.xlarge), which is also
+    about $1 an hour on demand; other GPUs cost more or less. Second, about
+    $23 a month to keep 1 TB in object storage you read often (about 2.3 cents
+    per GB per month). Third, about $90 to download 1 TB out of the cloud to
+    the internet (egress, about 9 cents per GB). The biggest surprise bills
+    come from things left running: a $1/hour machine left on for a month is
+    about $730, so turn it off when you are done.
+    More detail, if asked. Compute: a virtual machine with about the power of
+    a laptop (2 virtual CPUs, 8 GB of memory, for example m7i.large) costs
+    about 10 cents an hour. Spot instances, which the cloud can reclaim at
+    short notice, cost less than on-demand, but the discount varies by machine
+    type and zone, so check the current spot price. New accounts usually have
+    a GPU quota of zero, so request a quota increase before you need the GPU.
+    Storage: cold archive storage is about 0.1 cents per GB per month, about
+    $1 a terabyte, but takes hours to retrieve and charges for retrieval.
+    Data: egress is charged after the first 100 GB each month, which is free.
+    Uploading is free.
   </aside>
 
   <style>
@@ -122,73 +102,44 @@
       margin: 0 0 var(--space-4);
     }
 
-    section[data-slide="cb-rule-of-thumb-costs"] .columns {
-      display: grid;
-      grid-template-columns: 1fr 2px 1fr;
-      gap: clamp(2rem, 4vw, 4rem);
-      align-items: start;
-    }
-
-    section[data-slide="cb-rule-of-thumb-costs"] .column {
-      min-width: 0;
-      font-size: clamp(1.5rem, 1.57vw, 1.875rem);
-      line-height: 1.3;
-    }
-
-    section[data-slide="cb-rule-of-thumb-costs"] .divider {
-      align-self: stretch;
-      background: var(--slide-accent);
-    }
-
-    section[data-slide="cb-rule-of-thumb-costs"] h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 2.1vw, 2.5rem);
-      font-weight: 700;
-      line-height: 1.2;
-      color: var(--head);
-      margin: 0 0 var(--space-2);
-    }
-
-    section[data-slide="cb-rule-of-thumb-costs"] .prices {
+    section[data-slide="cb-rule-of-thumb-costs"] .tiles {
+      flex: 1;
+      min-height: 0;
       margin: 0;
-    }
-
-    section[data-slide="cb-rule-of-thumb-costs"] .prices > div {
       display: grid;
-      grid-template-columns: 5.25em minmax(0, 1fr);
-      gap: var(--space-3);
-      align-items: baseline;
-      padding: var(--space-2) 0;
-      border-top: 1px solid var(--slide-bg-subtle);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: minmax(0, 32rem);
+      align-content: center;
+      gap: clamp(1rem, 2vw, 2.5rem);
     }
 
-    section[data-slide="cb-rule-of-thumb-costs"] .prices > div:first-child {
-      border-top: 0;
+    section[data-slide="cb-rule-of-thumb-costs"] .tile {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--slide-bg-subtle);
+      border-top: var(--slide-accent-size) solid var(--slide-accent);
+      padding: clamp(2rem, 5vw, 5rem) clamp(1rem, 2vw, 2.5rem) var(--space-3);
     }
 
     section[data-slide="cb-rule-of-thumb-costs"] dt {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 2.3vw, 2.75rem);
+      font-size: clamp(3.25rem, 6vw, 7.5rem);
       font-weight: 800;
       line-height: 1.05;
       color: var(--head);
     }
 
     section[data-slide="cb-rule-of-thumb-costs"] .unit {
-      display: block;
-      font-size: clamp(1.5rem, 1.6vw, 1.5rem);
+      font-size: clamp(1.5rem, 2vw, 2.5rem);
       font-weight: 600;
       color: var(--fg-muted);
     }
 
     section[data-slide="cb-rule-of-thumb-costs"] dd {
-      margin: 0;
-      min-width: 0;
-    }
-
-    section[data-slide="cb-rule-of-thumb-costs"] .spec {
-      display: block;
-      color: var(--fg-muted);
+      margin: var(--space-2) 0 0;
+      font-size: clamp(1.5rem, 1.7vw, 2rem);
+      line-height: 1.3;
     }
 
     section[data-slide="cb-rule-of-thumb-costs"] .callout {

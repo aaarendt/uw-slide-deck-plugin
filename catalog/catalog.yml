@@ -3,7 +3,7 @@
 # Each slide's param defaults and full metadata live in slides/<id>/slide.md.
 # Curation rules: catalog/CURATION.md
 
-version: "3.1.0"
+version: "3.2.0"
 
 # Brief descriptions used by plan-deck when choosing catalog slides.
 # Full metadata is in slides/<id>/slide.md.
@@ -13,18 +13,21 @@ agenda: "Auto-generated agenda built from the deck.yml slide titles"
 feedback: "Session feedback slide — configurable URL for survey or QR code"
 thank-you: "Closing thank-you slide with presenter name and contact info"
 cb-title: "Standard CloudBank title slide — CloudBank and NSF logos, NSF award numbers, title, presenter, date, partner logo band"
-cb-why-cloud: "Why use the cloud for research: data access, on-demand scale, parallel runs, LLMs, shared environments, hosted services"
+cb-why-cloud: "Why use the cloud for research: data access, on-demand scale, parallel runs, LLMs, shared data and environments, hosted services"
 cb-what-weve-heard: "The friction: four paraphrased researcher quotes about cloud access, moving work, platform setup and surprise bills"
-cb-eligibility: "CloudBank eligibility (who can lead a project) and recommended uses (good fit vs. better elsewhere)"
+cb-eligibility: "CloudBank eligibility: who can lead a project, no external grant needed, and no cost to the researcher"
+cb-recommended-uses: "CloudBank recommended uses: good fit (including modest-scale AI and LLM workloads) vs. better elsewhere"
 cb-research-and-classroom: "The two CloudBank offerings side by side: Research (cloud accounts for projects) and Classroom (a JupyterHub for teaching)"
+cb-classroom-reach: "How widely CloudBank Classroom is used: schools and students (mostly community colleges), with a classroom photo; figures are params"
+cb-classroom-features: "How CloudBank Classroom works: you teach, students learn in the browser, and CloudBank runs the hub (login, computing and storage, setup and support)"
 cb-what-is: "CloudBank: A Managed Service to Simplify Cloud Access. A diagram of a researcher, CloudBank (opens accounts, pays from the award, tracks spending) and the commercial clouds, plus who runs it"
 cb-why-choose: "What you get with a CloudBank account: billing handled (no card, one bill, spending cap, grant dollars) and accounts handled (set up for you, one login, collaborators, add clouds later)"
-cb-award-tiers: "CloudBank grant award tiers (Explore, Discover, Accelerate): dollar ranges, averages, who each fits"
-cb-process: "CloudBank onboarding process: four steps from cost estimate to onboarding, ending with working in the cloud, in under a week"
-cb-by-the-numbers: "CloudBank usage figures: research projects, dollars allocated, classrooms, awards by tier and the top research fields, for a stated period"
-cb-rule-of-thumb-costs: "Rule-of-thumb cloud prices: laptop-class VM, workstation, A10G GPU, hot and cold storage, data egress, and what a machine left on for a month costs"
-cb-sensitive-data: "Working with sensitive data in the cloud: know which rules cover your data, reduce the risk, plan who runs the secure system, and start with your institution before talking with CloudBank"
 cb-getting-help: "Where to get help with CloudBank: video tutorials and the CloudBank Catalog, monthly office hours and the community forum, and help@cloudbank.org"
+cb-award-tiers: "CloudBank grant award tiers (Explore, Discover, Accelerate): dollar ranges, averages, who each fits"
+cb-process: "CloudBank onboarding process: four steps from cost estimate to onboarding, ending with working in the cloud, in about a week"
+cb-by-the-numbers: "CloudBank usage figures: research projects, dollars allocated, classrooms, awards by tier and the top research fields, for a stated period"
+cb-rule-of-thumb-costs: "Rule-of-thumb cloud prices: a $1/hour workstation or GPU machine, storing and downloading 1 TB, and what a machine left on for a month costs"
+cb-sensitive-data: "Working with sensitive data in the cloud: know which rules cover your data, reduce the risk, plan who runs the secure system, and start with your institution before talking with CloudBank"
 cb-nairr: "CloudBank through the NAIRR Pilot: how it differs from ACCESS (AI focus, all-U.S. team, cash awards, longer review) and the three steps to request it"
 
 # Ordered list of slide IDs included in this catalog.
@@ -38,13 +41,16 @@ slides:
   - cb-why-cloud
   - cb-what-weve-heard
   - cb-eligibility
+  - cb-recommended-uses
   - cb-what-is
   - cb-research-and-classroom
+  - cb-classroom-reach
+  - cb-classroom-features
   - cb-why-choose
+  - cb-getting-help
   - cb-award-tiers
   - cb-process
   - cb-nairr
   - cb-by-the-numbers
   - cb-rule-of-thumb-costs
   - cb-sensitive-data
-  - cb-getting-help

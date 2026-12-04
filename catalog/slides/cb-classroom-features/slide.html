@@ -1,0 +1,243 @@
+<section data-slide="cb-classroom-features"
+         data-layout="catalog"
+         data-catalog="cb-classroom-features@1.0.0"
+         aria-label="{{aria-label}}"
+         class="slide">
+
+  <div class="layout">
+    <h1>You teach. CloudBank runs the hub.</h1>
+
+    <div class="diagram" role="group" aria-label="How a CloudBank Classroom course runs">
+      <p class="sr-only">Diagram. On the left, you teach: prepare notebooks, share a link and grade submissions. You send an assignment link to the students. On the right, students learn: they open the link and log in, work in the browser and submit finished work. Completed work comes back to you. Below both, CloudBank runs the hub: university login, computing and storage, and setup and support.</p>
+
+      <div class="box you">
+        <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>You teach</h2>
+        <ul>
+          <li>Prepare notebooks</li>
+          <li>Share a link</li>
+          <li>Grade submissions</li>
+        </ul>
+      </div>
+
+      <div class="flow">
+        <p class="step">
+          <span class="step-label">Assignment link</span>
+          <svg class="arrow" viewBox="0 0 48 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h42M34 4l10 8-10 8"/></svg>
+        </p>
+        <p class="step">
+          <span class="step-label">Completed work</span>
+          <svg class="arrow" viewBox="0 0 48 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M46 12H4M14 4 4 12l10 8"/></svg>
+        </p>
+      </div>
+
+      <div class="box students">
+        <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 19h19"/></svg>Students learn</h2>
+        <ul>
+          <li>Open the link and log in</li>
+          <li>Work in the browser</li>
+          <li>Submit finished work</li>
+        </ul>
+      </div>
+
+      <div class="band">
+        <h2>CloudBank runs the hub</h2>
+        <ul>
+          <li>University login</li>
+          <li>Computing and storage</li>
+          <li>Setup and support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    YOU TEACH. CLOUDBANK RUNS THE HUB. CloudBank Classroom is a cloud-hosted
+    JupyterHub for teaching: each student gets a browser workspace with
+    persistent storage, so nothing is installed on their own computers. You
+    teach: instructors can organize their materials in GitHub and distribute
+    them with nbgitpuller links, for example from the course's learning
+    management system. Students open the link, log in and work in the browser
+    in JupyterLab or RStudio. Otter Grader supports grading and collecting
+    finished work. CloudBank runs the hub: it sets up your course environment
+    and supports it, so you do not manage servers; course environments
+    are set up with CloudBank rather than self-service, so ask CloudBank
+    support (help@cloudbank.org) which configurations are currently available.
+    To start, apply for an Explore ACCESS allocation, which U.S.-based
+    educators can request.
+  </aside>
+
+  <style>
+    section[data-slide="cb-classroom-features"] {
+      --bg: var(--slide-bg-light);
+      --fg: var(--slide-text);
+      --fg-muted: var(--slide-text-muted);
+      --head: var(--slide-heading);
+      --link-gap: clamp(2rem, 5vh, 3.5rem);
+      background: var(--bg);
+      color: var(--fg);
+      position: relative;
+      text-align: left;
+    }
+
+    section[data-slide="cb-classroom-features"]::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: var(--slide-accent-size);
+      background: var(--slide-accent);
+    }
+
+    section[data-slide="cb-classroom-features"] .layout {
+      flex: 1;
+      height: 100%;
+      box-sizing: border-box;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 6vw, 7.5rem) clamp(2rem, 4vw, 4rem);
+    }
+
+    section[data-slide="cb-classroom-features"] h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 2.95vw, 3.5rem);
+      font-weight: var(--slide-heading-weight);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      text-transform: var(--slide-heading-transform);
+      color: var(--head);
+      margin: 0;
+    }
+
+    section[data-slide="cb-classroom-features"] .diagram {
+      flex: 1;
+      min-height: 0;
+      margin-top: clamp(1.5rem, 4vh, 3.5rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(9.5rem, 17vw, 20rem) minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      align-content: center;
+      row-gap: var(--link-gap);
+      font-size: clamp(1.5rem, 2vw, 2.375rem);
+      line-height: 1.3;
+    }
+
+    section[data-slide="cb-classroom-features"] .box {
+      position: relative;
+      min-width: 0;
+      box-sizing: border-box;
+      background: var(--bg);
+      border: 3px solid var(--slide-accent);
+      border-radius: 0.5rem;
+      padding: var(--space-3) var(--space-4) var(--space-2);
+    }
+
+    section[data-slide="cb-classroom-features"] .you { grid-column: 1; }
+    section[data-slide="cb-classroom-features"] .students { grid-column: 3; }
+
+    /* Light dashed lines from each box down to the band */
+    section[data-slide="cb-classroom-features"] .box::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      height: var(--link-gap);
+      border-left: 3px dashed var(--cb-mist);
+    }
+
+    section[data-slide="cb-classroom-features"] h2 {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--head);
+      margin: 0 0 var(--space-2);
+    }
+
+    section[data-slide="cb-classroom-features"] .icon {
+      flex: 0 0 auto;
+      width: 1.5em;
+      height: 1.5em;
+      color: var(--slide-accent);
+    }
+
+    section[data-slide="cb-classroom-features"] ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    section[data-slide="cb-classroom-features"] .box li {
+      position: relative;
+      padding-left: 1.2em;
+      margin: 0 0 var(--space-1);
+    }
+
+    section[data-slide="cb-classroom-features"] .box li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.5em;
+      width: 0.5em;
+      height: 0.5em;
+      border-radius: 50%;
+      background: var(--slide-accent);
+    }
+
+    section[data-slide="cb-classroom-features"] .flow {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: center;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      min-width: 0;
+    }
+
+    section[data-slide="cb-classroom-features"] .step {
+      margin: 0;
+      text-align: center;
+      color: var(--slide-accent);
+    }
+
+    section[data-slide="cb-classroom-features"] .step-label {
+      display: block;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.7vw, 2rem);
+      line-height: 1.15;
+      color: var(--head);
+    }
+
+    section[data-slide="cb-classroom-features"] .arrow {
+      display: block;
+      width: 100%;
+      max-width: 6rem;
+      height: auto;
+      margin: var(--space-1) auto 0;
+    }
+
+    section[data-slide="cb-classroom-features"] .band {
+      grid-column: 1 / -1;
+      background: var(--cb-paper-warm);
+      border-radius: 0.5rem;
+      padding: var(--space-3) var(--space-4);
+    }
+
+    section[data-slide="cb-classroom-features"] .band h2 {
+      margin-bottom: var(--space-2);
+    }
+
+    section[data-slide="cb-classroom-features"] .band ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1) clamp(1.5rem, 4vw, 4rem);
+    }
+
+    section[data-slide="cb-classroom-features"] .band li {
+      font-weight: 600;
+    }
+  </style>
+</section>

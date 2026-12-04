@@ -170,11 +170,11 @@ params:
 ### `cb-title` — CloudBank title slide
 **Kind:** parameterized · **Brand:** cloudbank
 
-The CloudBank counterpart of `uw-title`, with the logos and award credit NSF requires: the CloudBank and NSF logos with "NSF Awards: 1925001 & 2505560" at the top, title and subtitle centre, presenter details below, and a Deep Navy band of partner logos (SDSC, UC San Diego, University of Washington, UC Berkeley, Strategic Blue) along the bottom. The logos and award line are fixed; they ship in the slide's `assets/` folder and are copied into the deck when it resolves.
+The CloudBank counterpart of `uw-title`, with the logos and award credit NSF requires: the CloudBank and NSF logos with "NSF Awards: 1925001 & 2505560" at the top, title and subtitle centre, presenter details below, and a Deep Navy band of partner logos (Texas A&M, UC San Diego, University of Washington, UC Berkeley, Strategic Blue) along the bottom. The logos and award line are fixed; they ship in the slide's `assets/` folder and are copied into the deck when it resolves.
 
 | Param | Required | Default |
 |-------|----------|---------|
-| `title` | yes | `"Presentation Title"` |
+| `title` | yes | `"Accelerating Discovery in the Commercial Cloud for Science & Engineering"` |
 | `subtitle` | no | hidden when empty |
 | `presenter` | no | `""` |
 | `affiliation` | no | hidden when empty |
@@ -197,7 +197,7 @@ params:
 ### `cb-why-cloud` — Why cloud?
 **Kind:** parameterized · **Brand:** cloudbank
 
-General motivation for cloud computing in research, to place before the CloudBank program slides. Six headed items with original line icons (inline SVG): bring compute to the data, scale up on demand, run in parallel, use and deploy LLMs, share reproducible environments, host research services. Example services are named in the speaker notes only.
+General motivation for cloud computing in research, to place before the CloudBank program slides. Six headed items with original line icons (inline SVG): bring compute to the data, scale up on demand, run in parallel, use and deploy LLMs, share data and environments, host research services. Example services are named in the speaker notes only.
 
 | Param | Required | Default |
 |-------|----------|---------|
@@ -228,14 +228,36 @@ use: catalog/cb-what-weve-heard
 
 ---
 
-### `cb-eligibility` — CloudBank eligibility and recommended uses
+### `cb-eligibility` — CloudBank eligibility
 **Kind:** verbatim · **Brand:** cloudbank
 
-> **Program policy wording.** Re-check against the ACCESS allocations policy and CloudBank's request-access page whenever either changes. The slide's `slide.md` lists its sources.
+> **Program policy wording.** Re-check against the ACCESS allocations policy, CloudBank's request-access page and cloudbank.org whenever they change. The slide's `slide.md` lists its sources.
 
-Who can lead a project and what CloudBank is for: a who/what criteria strip, then "Good fit" and "Better elsewhere" columns. The full original wording of both sources is in the speaker notes. No params; eject to customise.
+Who can apply and what it costs: a who/what criteria strip, two short points (no external grant needed to apply; graduate students can lead Explore or Discover projects with their advisor as co-PI) and a band saying cloud computing is at no cost to the researcher because NSF sponsors access through ACCESS and the NAIRR Pilot. The ACCESS eligibility rule is quoted word for word in the speaker notes. Place `cb-recommended-uses` right after it. No params; eject to customise.
 
 ```markdown
+---
+id: eligibility
+use: catalog/cb-eligibility
+---
+```
+
+---
+
+### `cb-recommended-uses` — Is your project a good fit?
+**Kind:** verbatim · **Brand:** cloudbank
+
+> **Program policy wording.** Re-check against CloudBank's request-access page and LLM access page whenever either changes. The slide's `slide.md` lists its sources.
+
+Which workloads CloudBank is for: a "Good fit" column of six uses (small-scale research production services, modest-scale AI and LLM workloads, testing software scalability, unique hardware or cloud services, distributed-cloud and network studies, hosting tools, datasets and gateways) and a "Better elsewhere" column (large-scale compute, GPU-intensive workloads) that sends those workloads to on-premises ACCESS or NAIRR resources. The speaker notes quote CloudBank's recommended-use text word for word and add notes on LLM services. Place it right after `cb-eligibility`. No params; eject to customise.
+
+```markdown
+---
+id: recommended-uses
+use: catalog/cb-recommended-uses
+---
+```
+
 ---
 id: eligibility
 use: catalog/cb-eligibility
@@ -267,7 +289,49 @@ CloudBank Research and CloudBank Classroom side by side: a table with each offer
 
 ```markdown
 ---
-id: research-and-classroom
+i### `cb-classroom-reach` — Classrooms across the country use CloudBank
+**Kind:** parameterized · **Brand:** cloudbank
+
+> **Program figures.** The defaults are rounded from CloudBank Classroom's 2026 allocations (39 institutions, 2,011 students). Update them and bump the slide's `version` when new figures are published; a deck can set newer ones in its brief meanwhile. The slide's `slide.md` lists the source and the photo's credit and license.
+
+Text on the left, a classroom photo filling the right half: two large figures (schools and students) and the line "Community colleges, universities and high schools, from California to New York". The speaker notes say community colleges are the main story and suggest rounded figures. Place it after `cb-research-and-classroom`. The photo is credited on the slide (CC BY 4.0); keep the credit if you eject it.
+
+| Param | Required | Default |
+|-------|----------|---------|
+| `schools` | no | `"Nearly 40"` |
+| `students` | no | `"About 2,000"` |
+| `period` | no | `"2026"` |
+
+```markdown
+---
+id: classroom-reach
+use: catalog/cb-classroom-reach
+params:
+  schools: "Nearly 40"
+  students: "About 2,000"
+  period: "2026"
+---
+```
+
+---
+
+### `cb-classroom-features` — You teach. CloudBank runs the hub.
+**Kind:** verbatim · **Brand:** cloudbank
+
+> **Program wording.** Re-check against the ACCESS CloudBank Classroom page and CloudBank's educators page whenever either changes. The slide's `slide.md` lists its sources.
+
+A diagram of how a Classroom course runs, drawn in HTML and CSS: a "You teach" box (prepare notebooks, share a link, grade submissions) and a "Students learn" box (open the link and log in, work in the browser, submit finished work), with an "Assignment link" arrow one way and "Completed work" the other, above a band, "CloudBank runs the hub" (university login, computing and storage, setup and support). A hidden text description covers the whole flow. The notes cover nbgitpuller, JupyterLab and RStudio, Otter Grader and applying for an Explore ACCESS allocation. No params; eject to customise.
+
+```markdown
+---
+id: classroom-features
+use: catalog/cb-classroom-features
+---
+```
+
+---
+
+d: research-and-classroom
 use: catalog/cb-research-and-classroom
 ---
 ```
@@ -290,7 +354,13 @@ use: catalog/cb-why-choose
 
 ---
 
-### `cb-award-tiers` — Grant award tiers
+### `cb-getting-help` — Learning and support
+**Kind:** parameterized · **Brand:** cloudbank
+
+Where to get help, headed "We're here to help you succeed in the cloud": "Learn at your own pace" (video tutorials, the CloudBank Catalog) and "Talk to us" (office hours, monthly on Zoom or by arrangement; the community forum), each with its web address, and help@cloudbank.org in a "Questions?" band at the bottom. Place it early, right after `cb-why-choose`; for the help address at the end of a talk, set `email` on `thank-you`.
+
+| Param | Required | Default |
+|-----### `cb-award-tiers` — Grant award tiers
 **Kind:** verbatim · **Brand:** cloudbank
 
 > **Program policy wording.** Re-check against CloudBank's current pages when they change. The slide's `slide.md` lists its sources.
@@ -359,9 +429,9 @@ params:
 ### `cb-rule-of-thumb-costs` — Rule-of-thumb cloud costs
 **Kind:** verbatim · **Brand:** cloudbank
 
-> **Prices change.** Re-check every row against current AWS on-demand prices when the slide is revised. The slide's `slide.md` lists the figures and sources.
+> **Prices change.** Re-check every figure against current AWS on-demand prices when the slide is revised. The slide's `slide.md` lists the figures and sources.
 
-Round-number prices in two columns, Compute (laptop-class VM, workstation, A10G GPU) and Storage and data (hot storage, cold archive, egress), each with a concrete example, and a callout on what a $1/hour machine costs if left on for a month. No params; eject to customise.
+Three large price tiles under the lede "A few numbers to anchor your estimate": $1/hour for a powerful workstation or a single-GPU machine (the A10G example), $23/month for storing 1 TB you use often, and $90 for downloading 1 TB out of the cloud. A callout gives what a $1/hour machine costs if left on for a month. The laptop-class VM price, instance types, spot and quota advice, cold archive and upload details are in the speaker notes only. No params; eject to customise.
 
 ```markdown
 ---
@@ -394,13 +464,7 @@ params:
 
 ---
 
-### `cb-getting-help` — Learning and support
-**Kind:** parameterized · **Brand:** cloudbank
-
-Where to get help, for the end of a CloudBank talk: "Learn on your own" (video tutorials, the CloudBank Catalog) and "Ask a person" (monthly office hours, the community forum), each with its web address, and help@cloudbank.org in a band at the bottom.
-
-| Param | Required | Default |
-|-------|----------|---------|
+--|----------|---------|
 | `next-office-hours` | no | hidden when empty |
 
 ```markdown
