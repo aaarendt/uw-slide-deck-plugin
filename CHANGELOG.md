@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Ver
 
 ## [Unreleased]
 
+## [0.8.0] — 2026-12-04
+
+The catalog now has 17 CloudBank slides, and several are reworded after colleagues' feedback. New: `cb-recommended-uses` (split out of `cb-eligibility`), `cb-sensitive-data`, and two CloudBank Classroom slides, `cb-classroom-reach` (with a classroom photo) and `cb-classroom-features`. Reworked: `cb-eligibility`, `cb-rule-of-thumb-costs`, `cb-getting-help`, `cb-title`, `cb-why-cloud`, `cb-what-is`, `cb-process` and `cb-nairr`. **Decks that use `catalog/cb-eligibility` lose its good-fit and better-elsewhere columns: add a slide with `use: catalog/cb-recommended-uses` to keep them.** Nothing else was removed, and decks pick up the new wording the next time their catalog slides are resolved (`/uw-slides:generate-slides`). No managed deck files changed, so there is no need to run `/uw-slides:update-deck`.
+
 ### Added
 - Catalog slide `cb-sensitive-data` (CloudBank brand, parameterized): "Working with sensitive data in the cloud", three steps (know what you have, reduce the risk, plan who runs the secure system) and a box that sends the audience to their department and institution, then CloudBank, and says that not every CloudBank program allows regulated data. An optional `local-contact` param names a local office. Checked at 1920×1080, 1600×1200, 1440×900, 1366×768, 1280×720 and 1024×768.
 - Catalog slide `cb-recommended-uses` 1.0.0 (CloudBank brand, verbatim): "Is your project a good fit?", split out of `cb-eligibility`. A "Good fit" column of six uses and a "Better elsewhere" column (large-scale compute, GPU-intensive workloads) with a line sending those to on-premises ACCESS or NAIRR resources. It adds small-scale research production services, and "modest-scale AI and LLM workloads" in place of "modest-scale AI workloads". The speaker notes quote CloudBank's current recommended-use text and its "not intended" sentence word for word and add notes on LLM services.
